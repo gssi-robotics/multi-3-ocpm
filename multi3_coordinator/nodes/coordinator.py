@@ -72,10 +72,10 @@ class CoordinatorNode(Node):
         self.get_inventory_misalignment = self.create_service(Trigger, '/info/inventory_check', self.get_inventory_misalignment_callback, callback_group=self.callback_group)
 
         # Timers
-        self.coordination_messages_updater_timer = self.create_timer(2.0, self.publish_all_coordination_messages)
-        self.fragment_assignment_timer = self.create_timer(1.0, self.assign_fragments)
+        self.coordination_messages_updater_timer = self.create_timer(2.0, self.publish_all_coordination_messages, callback_group=self.callback_group)
+        self.fragment_assignment_timer = self.create_timer(1.0, self.assign_fragments, callback_group=self.callback_group)
         self.fragment_assignment_timer.cancel()
-        self.robot_status_monitor_timer = self.create_timer(3.0, self.monitor_robot_status)
+        self.robot_status_monitor_timer = self.create_timer(3.0, self.monitor_robot_status, callback_group=self.callback_group)
 
         self.get_logger().info('Coordinator node started.')
 
