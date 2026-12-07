@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import time
 import signal
+import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import List, Tuple
@@ -511,45 +512,24 @@ def parse_structured_spec(spec_path: Path):
     return strategy, robot_specs, mission_arrivals
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument('spec_file', help='Path to test specs file')
-    p.add_argument('--ros_setup', default='/opt/ros/humble/setup.bash')
-    p.add_argument('--ws_setup', default='/root/ros2_ws/install/setup.bash')
-    p.add_argument('--mission_dir', default='test_missions')
-    p.add_argument('--log_root', default='logs')
-    p.add_argument('--timeout', type=int, default=1200)
-    args = p.parse_args()
-
-    # Resolve spec_path relative to this script file when a relative path is given
-    tests_dir = Path(__file__).resolve().parent
-    spec_path = Path(args.spec_file)
-    if not spec_path.is_absolute():
-        spec_path = (tests_dir / "configurations" / spec_path).resolve()
-    if not spec_path.exists():
-        print('Spec file not found:', spec_path)
-        return 2
-
-    mission_dir = Path(args.mission_dir)
-    log_root = Path(args.log_root)
-
+def run_spec(spec_path: Path, args: argparse.Namespace, test_number: int, test_total: int) -> int:
     try:
         strategy, robot_specs, mission_arrivals = parse_structured_spec(spec_path)
     except Exception as e:
-        print('Cannot parse structured spec:', e)
+        print(f'Cannot parse structured spec {spec_path}: {e}')
         return 2
 
     if not strategy:
-        print('Invalid spec: missing Strategy')
+        print(f'Invalid spec {spec_path}: missing Strategy')
         return 2
     if not robot_specs:
-        print('Invalid spec: no Robots entries')
+        print(f'Invalid spec {spec_path}: no Robots entries')
         return 2
     if not mission_arrivals:
-        print('Invalid spec: no Mission arrivals entries')
+        print(f'Invalid spec {spec_path}: no Mission arrivals entries')
         return 2
 
-    test_name = args.spec_file.split("/")[-1].replace(".txt", "")
+    test_name = spec_path.name.removesuffix('.txt')
 
     print(
         f'Running structured test: {test_name}',
@@ -564,20 +544,73 @@ def main():
         robot_specs,
         mission_arrivals,
         strategy,
-        mission_dir,
-        log_root,
+        args.mission_dir,
+        args.log_root,
         args.timeout,
-        1,
-        1,
-        test_name
+        test_number,
+        test_total,
+        test_name,
     )
 
     if rc != 0:
-        print('Test failed with code', rc)
+        print(f'Test {test_name} failed with code {rc}')
         return 5
 
-    print('Test succeeded')
+    print(f'Test {test_name} succeeded')
     return 0
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument(
+        'spec_file', type=Path,
+        help='Test spec file or, with --batch, directory (relative to tests/configurations)',
+    )
+    p.add_argument(
+        '--batch', action='store_true',
+        help='Run the directory\'s .txt configurations sequentially in alphabetical order',
+    )
+    p.add_argument('--ros_setup', default='/opt/ros/humble/setup.bash')
+    p.add_argument('--ws_setup', default='/root/ros2_ws/install/setup.bash')
+    p.add_argument('--mission_dir', type=Path, default='test_missions')
+    p.add_argument('--log_root', type=Path, default='logs')
+    p.add_argument('--timeout', type=int, default=7200)
+    args = p.parse_args()
+
+    spec_path = args.spec_file
+    if not spec_path.is_absolute():
+        spec_path = Path(__file__).resolve().parent / 'configurations' / spec_path
+
+    if not args.batch:
+        if not spec_path.is_file():
+            p.error(f'expected a test spec file: {spec_path}')
+        return run_spec(spec_path, args, 1, 1)
+
+    if not spec_path.is_dir():
+        p.error(f'--batch expects a directory: {spec_path}')
+    try:
+        specs = sorted(
+            path for path in spec_path.iterdir() if path.suffix == '.txt' and path.is_file()
+        )
+    except OSError as error:
+        p.error(f'cannot list test specs in {spec_path}: {error}')
+    if not specs:
+        p.error(f'no .txt test specs found in {spec_path}')
+
+    total = len(specs)
+    failures = 0
+    for number, path in enumerate(specs, start=1):
+        print(f'[test {number} of {total}] {path.name}', flush=True)
+        try:
+            result = run_spec(path, args, number, total)
+        except Exception:
+            traceback.print_exc()
+            result = 5
+        if result != 0:
+            failures += 1
+
+    print(f'Batch complete: {total - failures} succeeded, {failures} failed')
+    return 5 if failures else 0
 
 
 if __name__ == '__main__':
