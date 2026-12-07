@@ -13,8 +13,9 @@ from pathlib import Path
 from typing import List, Tuple
 
 import rclpy
+from std_msgs.msg import String
 
-from poll_fragment_pool import get_fragment_pool, all_completed
+from poll_fragment_pool import all_completed, create_fragment_pool_client, get_fragment_pool
 
 
 def parse_spec_line(line: str) -> Tuple[int, List[int], str]:
@@ -99,13 +100,11 @@ def clear_test_log_dir(test_dir: Path):
                 pass
 
 
-def publish_mission_text(node, mission_text: str) -> None:
-    from std_msgs.msg import String
-    pub = node.create_publisher(String, '/coordination/new_missions', 10)
+def publish_mission_text(publisher, mission_text: str) -> None:
     msg = String()
     msg.data = mission_text
     time.sleep(0.5)
-    pub.publish(msg)
+    publisher.publish(msg)
     time.sleep(0.3)
 
 
@@ -247,6 +246,8 @@ def run_test(
             # rclpy client used to publish missions, trigger start, and poll status.
             rclpy.init()
             node = rclpy.create_node('test_suite_client')
+            mission_publisher = node.create_publisher(String, '/coordination/new_missions', 10)
+            fragment_pool_client = create_fragment_pool_client(node)
 
             def publish_one_mission(mission_name: str) -> bool:
                 nonlocal result_code, restart_test
@@ -258,7 +259,7 @@ def run_test(
                     return False
 
                 text = fname.read_text(encoding='utf-8')
-                publish_mission_text(node, text)
+                publish_mission_text(mission_publisher, text)
                 print('Published mission', fname.name)
                 time.sleep(1)
                 return True
@@ -329,7 +330,9 @@ def run_test(
                         all_missions_sent = next_batch == len(timed_batches)
 
                         # Keep polling responsive enough to honor scheduled arrivals.
-                        pool = get_fragment_pool(node, timeout=min(5, timeout))
+                        pool = get_fragment_pool(
+                            node, timeout=min(5, timeout), client=fragment_pool_client
+                        )
                         if pool is not None:
                             completed, assigned_or_running, remaining = summarize_fragment_pool(pool)
                             print(
