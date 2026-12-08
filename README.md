@@ -27,7 +27,7 @@ Run every `.txt` configuration in a folder within `tests/configurations` sequent
 
 ```bash
 docker run --rm -it \
-  -v "$PWD/execution_logs:/root/ros2_ws/logs" \
+  -v "$PWD/execution_logs/scalability:/root/ros2_ws/logs" \
   --entrypoint /bin/bash multi3-test \
   -lc 'source /opt/ros/humble/setup.bash &&
        source /root/ros2_ws/install/setup.bash &&

@@ -577,7 +577,7 @@ def main():
     p.add_argument('--ws_setup', default='/root/ros2_ws/install/setup.bash')
     p.add_argument('--mission_dir', type=Path, default='test_missions')
     p.add_argument('--log_root', type=Path, default='logs')
-    p.add_argument('--timeout', type=int, default=7200)
+    p.add_argument('--timeout', type=int, default=21600)
     args = p.parse_args()
 
     spec_path = args.spec_file

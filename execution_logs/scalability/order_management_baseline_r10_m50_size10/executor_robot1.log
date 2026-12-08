@@ -1,0 +1,18 @@
+[INFO] [1796764460.530230146] [robot1.fragment_exec_node]: Setting up skill: UndockSkill
+[INFO] [1796764460.531355507] [robot1.fragment_exec_node]: Setting up skill: PickSkill
+[INFO] [1796764460.532240172] [robot1.fragment_exec_node]: Setting up skill: NavigateSkill
+[INFO] [1796764460.533027457] [robot1.fragment_exec_node]: Setting up skill: PlaceSkill
+[INFO] [1796764460.533797311] [robot1.fragment_exec_node]: Setting up skill: LocalizeSkill
+[INFO] [1796764460.538089716] [robot1.fragment_exec_node]: Published robot registration: {'name': 'robot1', 'operational_state': 'idle', 'capabilities': ['pick', 'move_to', 'place', 'undock', 'localize'], 'state': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}}
+Traceback (most recent call last):
+  File "/root/ros2_ws/install/multi3_executor/lib/multi3_executor/executor", line 33, in <module>
+    sys.exit(load_entry_point('multi3-executor==0.0.0', 'console_scripts', 'executor')())
+  File "/root/ros2_ws/install/multi3_executor/lib/python3.10/site-packages/multi3_executor/nodes/executor.py", line 313, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
