@@ -4,12 +4,13 @@ import csv
 import re
 from collections import defaultdict, deque
 from pathlib import Path
+from time import perf_counter
 
 from datetime import datetime, timezone
 
 
-LOG_DIR = Path("../execution_logs")
-RESULTS_DIR = Path("../results")
+LOG_DIR = Path("../execution_logs/scalability")
+RESULTS_DIR = Path("../results/results")
 
 
 CSV_COLUMNS = [
@@ -64,6 +65,7 @@ def format_timestamp(timestamp_str):
 
 
 def convert_log(log_path, csv_path):
+    start_time = perf_counter()
 
     pending_events = defaultdict(deque)
 
@@ -176,7 +178,7 @@ def convert_log(log_path, csv_path):
 
     print(
         f"[OK] {log_path.name} -> {csv_path.name} "
-        f"({len(completed_events)} events)"
+        f"({len(completed_events)} events, {perf_counter() - start_time:.3f} s)"
     )
 
 
