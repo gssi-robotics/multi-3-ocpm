@@ -35,6 +35,9 @@ class ExecutorNode(Node):
         parsed_caps = _parse_capabilities_from_args(sys.argv)
         self.declare_parameter("robot_name", robot_name)
         self.declare_parameter("robot_capabilities", parsed_caps if parsed_caps is not None else [])
+        self.skill_time_scale = self.declare_parameter("skill_time_scale", 1.0).value
+        if not 0.0 < self.skill_time_scale <= 1.0:
+            raise ValueError("skill_time_scale must be greater than 0 and at most 1")
 
         self.robot_name = self.get_parameter("robot_name").value
         self.robot_capabilities = self.get_parameter("robot_capabilities").value or []
@@ -237,23 +240,27 @@ class ExecutorNode(Node):
                 if task_control == "undock":
                     if self.virtual_state["docked"]:
                         self.get_logger().info(f"EventType: Control (Task: {task_name}), Activity: undock, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, Start: {time.time()}")
-                        self.skills_map["undock"].exec({})
+                        self.skills_map["undock"].exec({}, time_scale=self.skill_time_scale)
                         self.get_logger().info(f"EventType: Control (Task: {task_name}), Activity: undock, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, End: {time.time()}")
 
                 elif task_control == "move_to":
                     # Navigate has to be executed only if the robot is not in position already
                     if not self._in_position(task.get("params")):
                         self.get_logger().info(f"EventType: Control (Task: {task_name}), Activity: move_to, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, Start: {time.time()}")
-                        self.skills_map["move_to"].exec(task.get("params"))
+                        self.skills_map["move_to"].exec(
+                            task.get("params"), time_scale=self.skill_time_scale
+                        )
                         self.get_logger().info(f"EventType: Control (Task: {task_name}), Activity: move_to, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, End: {time.time()}")
 
                 else:
                     self.get_logger().info(f"EventType: Control (Task: {task_name}), Activity: {task_control}, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, Start: {time.time()}")
-                    self.skills_map[task_control].exec(task.get("params"))
+                    self.skills_map[task_control].exec(
+                        task.get("params"), time_scale=self.skill_time_scale
+                    )
                     self.get_logger().info(f"EventType: Control (Task: {task_name}), Activity: {task_control}, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, End: {time.time()}")
 
             self.get_logger().info(f"EventType: Task, Activity: {task_name}, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, Start: {time.time()}")
-            self.skills_map[task_name].exec(task.get("params"))
+            self.skills_map[task_name].exec(task.get("params"), time_scale=self.skill_time_scale)
             self.get_logger().info(f"EventType: Task, Activity: {task_name}, Robot: {self.robot_name}, Mission: {mission_name}, Segment: {segment_name}, End: {time.time()}")
 
             self.send_coordination_message(task_label)

@@ -15,14 +15,15 @@ class NavigateSkill():
         t = dist / velocity
         return t
     
-    def exec(self, params):
+    def exec(self, params, time_scale: float = 1.0):
         target_x = params["x"]
         target_y = params["y"]
 
         initial_x = self.virtual_state["position"]["x"]
         initial_y = self.virtual_state["position"]["y"]
 
-        time_to_goal = self._estimate_mov_time((initial_x, initial_y), (target_x, target_y), 0.5)
+        travel_time = self._estimate_mov_time((initial_x, initial_y), (target_x, target_y), 0.5)
+        time_to_goal = travel_time * time_scale
 
         self.node.get_logger().info(f"Simulating navigate skill from position ({initial_x}, {initial_y}) to ({target_x}, {target_y}) ({time_to_goal} seconds)...")
 

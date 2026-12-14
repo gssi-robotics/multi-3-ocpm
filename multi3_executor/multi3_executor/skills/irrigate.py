@@ -6,8 +6,8 @@ class IrrigateSkill():
         self.node.get_logger().info(f"Setting up skill: {self.__class__.__name__}")
         self.exec_event = Event()
     
-    def exec(self, params):
-        time_to_goal = params["size"] * 4 if "size" in params else 12
+    def exec(self, params, time_scale: float = 1.0):
+        time_to_goal = (params["size"] * 4 if "size" in params else 12) * time_scale
 
         self.node.get_logger().info(f"Simulating irrigate skill ({time_to_goal}s to complete)...")
 

@@ -6,8 +6,8 @@ class MopSkill():
         self.node.get_logger().info(f"Setting up skill: {self.__class__.__name__}")
         self.exec_event = Event()
     
-    def exec(self, params):
-        time_to_goal = params["size"] * 5.5 if "size" in params else 30
+    def exec(self, params, time_scale: float = 1.0):
+        time_to_goal = (params["size"] * 5.5 if "size" in params else 30) * time_scale
 
         self.node.get_logger().info(f"Simulating mop skill ({time_to_goal}s to complete)...")
 

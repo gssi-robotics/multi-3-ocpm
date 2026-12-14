@@ -9,6 +9,7 @@ import time
 import signal
 import traceback
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import List, Tuple
 
@@ -190,8 +191,11 @@ def run_test(
     test_number: int,
     test_total: int,
     test_name: str,
+    skill_time_scale: float = 1.0,
 ) -> int:
     max_attempts = 10
+    # Keep the ROS parameter a YAML float, including for very small factors.
+    skill_time_param = format(Decimal(str(skill_time_scale)), 'f')
     # total_robots = sum(count for count, _ in robot_specs)
 
     # The parser maps `init:` to delay 0. Everything at t=0 is therefore
@@ -232,6 +236,7 @@ def run_test(
                     extra = (
                         f'--ros-args '
                         f'-p robot_name:={name} '
+                        f'-p skill_time_scale:={skill_time_param} '
                         f'-p capabilities:=\"{capabilities_param}\"'
                     )
                     cmd = build_run_cmd(
@@ -432,7 +437,8 @@ def run_test(
             test_dir,
             (
                 f'spec: robots={robot_specs}, '
-                f'mission_arrivals={mission_arrivals}, strategy={strategy}'
+                f'mission_arrivals={mission_arrivals}, strategy={strategy}, '
+                f'skill_time_scale={skill_time_scale}'
             ),
         )
         print('Saved combined log to', combined_path)
@@ -537,6 +543,7 @@ def run_spec(spec_path: Path, args: argparse.Namespace, test_number: int, test_t
     print(
         f'Running structured test: {test_name}',
         f'strategy={strategy},',
+        f'skill_time_scale={args.skill_time_scale},',
         f'robots={robot_specs},',
         f'mission_arrivals={mission_arrivals}',
     )
@@ -553,6 +560,7 @@ def run_spec(spec_path: Path, args: argparse.Namespace, test_number: int, test_t
         test_number,
         test_total,
         test_name,
+        skill_time_scale=args.skill_time_scale,
     )
 
     if rc != 0:
@@ -578,7 +586,13 @@ def main():
     p.add_argument('--mission_dir', type=Path, default='test_missions')
     p.add_argument('--log_root', type=Path, default='logs')
     p.add_argument('--timeout', type=int, default=21600)
+    p.add_argument(
+        '--skill-time-scale', type=float, default=1.0, metavar='FACTOR',
+        help='Multiply simulated skill durations by a factor in (0, 1] (default: 1.0)',
+    )
     args = p.parse_args()
+    if not 0.0 < args.skill_time_scale <= 1.0:
+        p.error('--skill-time-scale must be greater than 0 and at most 1')
 
     spec_path = args.spec_file
     if not spec_path.is_absolute():
