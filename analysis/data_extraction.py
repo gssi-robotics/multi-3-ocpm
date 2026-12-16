@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 
 LOG_DIR = Path("../execution_logs/scalability")
-RESULTS_DIR = Path("../results/results")
+RESULTS_DIR = Path("../results/scalability")
 
 
 CSV_COLUMNS = [

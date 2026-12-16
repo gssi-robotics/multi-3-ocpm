@@ -1,0 +1,767 @@
+[INFO] [1797427187.289757907] [robot20.fragment_exec_node]: Setting up skill: UndockSkill
+[INFO] [1797427187.290132020] [robot20.fragment_exec_node]: Setting up skill: NavigateSkill
+[INFO] [1797427187.290365907] [robot20.fragment_exec_node]: Setting up skill: LocalizeSkill
+[INFO] [1797427187.290586198] [robot20.fragment_exec_node]: Setting up skill: LoadPackSkill
+[INFO] [1797427187.290803802] [robot20.fragment_exec_node]: Setting up skill: UnloadPackSkill
+[INFO] [1797427187.294799420] [robot20.fragment_exec_node]: Waiting for a subscriber on /coordination/new_robot
+[INFO] [1797427188.296980070] [robot20.fragment_exec_node]: Published robot registration: {'name': 'robot20', 'operational_state': 'idle', 'capabilities': ['load_pack', 'move_to', 'unload_pack', 'localize', 'undock'], 'state': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}}
+[INFO] [1797427408.653120074] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm101-77', 'mission': 'm101', 'state': 'assigned', 'wait': ['pack(o1-101,o2-101,o3-101,o4-101,o5-101,o6-101,o7-101,o8-101,o9-101,o10-101,o11-101,o12-101,o13-101,o14-101,o15-101,o16-101,o17-101,o18-101,o19-101,o20-101,o21-101,o22-101,o23-101,o24-101,o25-101)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p101)', 'params': {'x': 8, 'y': 8, 'weight': 171}}, {'name': 'move_to', 'label': 'move_to(p101,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p101)', 'params': {'x': 10, 'y': 10, 'weight': 171}}], 'arrive_timestamp': 1797427188, 'priority': 1, 'segment': ''}}
+[INFO] [1797427408.653407654] [robot20.fragment_exec_node]: Starting execution of fragment fm101-77...
+[INFO] [1797427408.653736531] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm101-77: ['pack(o1-101,o2-101,o3-101,o4-101,o5-101,o6-101,o7-101,o8-101,o9-101,o10-101,o11-101,o12-101,o13-101,o14-101,o15-101,o16-101,o17-101,o18-101,o19-101,o20-101,o21-101,o22-101,o23-101,o24-101,o25-101)']
+[INFO] [1797427410.655532127] [robot20.fragment_exec_node]: Executing task load_pack(p101). Params: {'x': 8, 'y': 8, 'weight': 171}, Virtual state: {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}
+[INFO] [1797427410.655857824] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: undock, Robot: robot20, Mission: m101, Segment: , Start: 1797427410.6556048
+[INFO] [1797427410.656104871] [robot20.fragment_exec_node]: Simulating undock skill...
+[INFO] [1797427410.857169172] [robot20.fragment_exec_node]: Undock completed!
+[INFO] [1797427410.857731882] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: undock, Robot: robot20, Mission: m101, Segment: , End: 1797427410.8572683
+[INFO] [1797427410.858522174] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m101, Segment: , Start: 1797427410.8577583
+[INFO] [1797427410.858975633] [robot20.fragment_exec_node]: Simulating navigate skill from position (0.0, 0.0) to (8, 8) (1.1313708498984762 seconds)...
+[INFO] [1797427411.992156835] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427411.992926826] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m101, Segment: , End: 1797427411.992329
+[INFO] [1797427411.993126309] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m101, Segment: , Start: 1797427411.992943
+[INFO] [1797427411.993338003] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427412.244893593] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427412.245727497] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m101, Segment: , End: 1797427412.24505
+[INFO] [1797427412.245924009] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m101, Segment: , Start: 1797427412.2457407
+[INFO] [1797427412.246122472] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427412.747499913] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427412.747959687] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m101, Segment: , End: 1797427412.747598
+[INFO] [1797427412.748461182] [robot20.fragment_exec_node]: Executing task move_to(p101,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427412.748661115] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m101, Segment: , Start: 1797427412.7484813
+[INFO] [1797427412.748862565] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427413.032767196] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427413.033166067] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m101, Segment: , End: 1797427413.0328684
+[INFO] [1797427413.033585611] [robot20.fragment_exec_node]: Executing task unload_pack(p101). Params: {'x': 10, 'y': 10, 'weight': 171}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427413.033896130] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m101, Segment: , Start: 1797427413.0336075
+[INFO] [1797427413.034905940] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427413.286943006] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427413.288183772] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m101, Segment: , End: 1797427413.28716
+[INFO] [1797427413.288887119] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m101, Segment: , Start: 1797427413.2882895
+[INFO] [1797427413.289123593] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427413.689623363] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427413.689889250] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m101, Segment: , End: 1797427413.6896877
+[INFO] [1797427413.690240068] [robot20.fragment_exec_node]: Execution of fragment fm101-77 completed!
+[INFO] [1797427445.656084853] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm103-77', 'mission': 'm103', 'state': 'assigned', 'wait': ['pack(o1-103,o2-103,o3-103,o4-103,o5-103,o6-103,o7-103,o8-103,o9-103,o10-103,o11-103,o12-103,o13-103,o14-103,o15-103,o16-103,o17-103,o18-103,o19-103,o20-103,o21-103,o22-103,o23-103,o24-103,o25-103)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p103)', 'params': {'x': 8, 'y': 8, 'weight': 164}}, {'name': 'move_to', 'label': 'move_to(p103,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p103)', 'params': {'x': 10, 'y': 10, 'weight': 164}}], 'arrive_timestamp': 1797427192, 'priority': 1, 'segment': ''}}
+[INFO] [1797427445.656600055] [robot20.fragment_exec_node]: Starting execution of fragment fm103-77...
+[INFO] [1797427445.659505693] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm103-77: ['pack(o1-103,o2-103,o3-103,o4-103,o5-103,o6-103,o7-103,o8-103,o9-103,o10-103,o11-103,o12-103,o13-103,o14-103,o15-103,o16-103,o17-103,o18-103,o19-103,o20-103,o21-103,o22-103,o23-103,o24-103,o25-103)']
+[INFO] [1797427447.661537700] [robot20.fragment_exec_node]: Executing task load_pack(p103). Params: {'x': 8, 'y': 8, 'weight': 164}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427447.661821361] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m103, Segment: , Start: 1797427447.6616118
+[INFO] [1797427447.662037926] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427447.946623837] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427447.947264593] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m103, Segment: , End: 1797427447.9467866
+[INFO] [1797427447.947443950] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m103, Segment: , Start: 1797427447.947277
+[INFO] [1797427447.947623951] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427448.198316124] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427448.198807684] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m103, Segment: , End: 1797427448.1984248
+[INFO] [1797427448.199149503] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m103, Segment: , Start: 1797427448.1988294
+[INFO] [1797427448.199368599] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427448.700878120] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427448.701479233] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m103, Segment: , End: 1797427448.701032
+[INFO] [1797427448.701779933] [robot20.fragment_exec_node]: Executing task move_to(p103,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427448.701969502] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m103, Segment: , Start: 1797427448.701791
+[INFO] [1797427448.702175480] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427448.986269139] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427448.986552836] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m103, Segment: , End: 1797427448.9863472
+[INFO] [1797427448.986871990] [robot20.fragment_exec_node]: Executing task unload_pack(p103). Params: {'x': 10, 'y': 10, 'weight': 164}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427448.987080932] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m103, Segment: , Start: 1797427448.9868865
+[INFO] [1797427448.987275168] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427449.238222753] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427449.238518985] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m103, Segment: , End: 1797427449.2383056
+[INFO] [1797427449.238710177] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m103, Segment: , Start: 1797427449.2385314
+[INFO] [1797427449.238901038] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427449.640467171] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427449.641143184] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m103, Segment: , End: 1797427449.6406047
+[INFO] [1797427449.641614698] [robot20.fragment_exec_node]: Execution of fragment fm103-77 completed!
+[INFO] [1797427718.645859216] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm118-77', 'mission': 'm118', 'state': 'assigned', 'wait': ['pack(o1-118,o2-118,o3-118,o4-118,o5-118,o6-118,o7-118,o8-118,o9-118,o10-118,o11-118,o12-118,o13-118,o14-118,o15-118,o16-118,o17-118,o18-118,o19-118,o20-118,o21-118,o22-118,o23-118,o24-118,o25-118)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p118)', 'params': {'x': 8, 'y': 8, 'weight': 123}}, {'name': 'move_to', 'label': 'move_to(p118,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p118)', 'params': {'x': 10, 'y': 10, 'weight': 123}}], 'arrive_timestamp': 1797427219, 'priority': 1, 'segment': ''}}
+[INFO] [1797427718.646302164] [robot20.fragment_exec_node]: Starting execution of fragment fm118-77...
+[INFO] [1797427718.646908278] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm118-77: ['pack(o1-118,o2-118,o3-118,o4-118,o5-118,o6-118,o7-118,o8-118,o9-118,o10-118,o11-118,o12-118,o13-118,o14-118,o15-118,o16-118,o17-118,o18-118,o19-118,o20-118,o21-118,o22-118,o23-118,o24-118,o25-118)']
+[INFO] [1797427720.651101360] [robot20.fragment_exec_node]: Executing task load_pack(p118). Params: {'x': 8, 'y': 8, 'weight': 123}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427720.652511719] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m118, Segment: , Start: 1797427720.6511872
+[INFO] [1797427720.652928046] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427720.936490343] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427720.936925465] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m118, Segment: , End: 1797427720.9365861
+[INFO] [1797427720.937262915] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m118, Segment: , Start: 1797427720.9369397
+[INFO] [1797427720.937484499] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427721.189438892] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427721.189983852] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m118, Segment: , End: 1797427721.1896074
+[INFO] [1797427721.190208945] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m118, Segment: , Start: 1797427721.189999
+[INFO] [1797427721.190427660] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427721.691372802] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427721.691694180] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m118, Segment: , End: 1797427721.6914604
+[INFO] [1797427721.692091519] [robot20.fragment_exec_node]: Executing task move_to(p118,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427721.692349795] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m118, Segment: , Start: 1797427721.6921098
+[INFO] [1797427721.692606021] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427721.976051652] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427721.976453724] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m118, Segment: , End: 1797427721.9761636
+[INFO] [1797427721.976828024] [robot20.fragment_exec_node]: Executing task unload_pack(p118). Params: {'x': 10, 'y': 10, 'weight': 123}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427721.977071598] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m118, Segment: , Start: 1797427721.9768445
+[INFO] [1797427721.977771759] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427722.229211357] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427722.229776168] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m118, Segment: , End: 1797427722.229323
+[INFO] [1797427722.230206549] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m118, Segment: , Start: 1797427722.2297966
+[INFO] [1797427722.230469250] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427722.632040793] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427722.632496739] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m118, Segment: , End: 1797427722.6322088
+[INFO] [1797427722.632924479] [robot20.fragment_exec_node]: Execution of fragment fm118-77 completed!
+[INFO] [1797427755.649305402] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm120-77', 'mission': 'm120', 'state': 'assigned', 'wait': ['pack(o1-120,o2-120,o3-120,o4-120,o5-120,o6-120,o7-120,o8-120,o9-120,o10-120,o11-120,o12-120,o13-120,o14-120,o15-120,o16-120,o17-120,o18-120,o19-120,o20-120,o21-120,o22-120,o23-120,o24-120,o25-120)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p120)', 'params': {'x': 8, 'y': 8, 'weight': 147}}, {'name': 'move_to', 'label': 'move_to(p120,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p120)', 'params': {'x': 10, 'y': 10, 'weight': 147}}], 'arrive_timestamp': 1797427223, 'priority': 1, 'segment': ''}}
+[INFO] [1797427755.650455722] [robot20.fragment_exec_node]: Starting execution of fragment fm120-77...
+[INFO] [1797427755.656774873] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm120-77: ['pack(o1-120,o2-120,o3-120,o4-120,o5-120,o6-120,o7-120,o8-120,o9-120,o10-120,o11-120,o12-120,o13-120,o14-120,o15-120,o16-120,o17-120,o18-120,o19-120,o20-120,o21-120,o22-120,o23-120,o24-120,o25-120)']
+[INFO] [1797427757.659755056] [robot20.fragment_exec_node]: Executing task load_pack(p120). Params: {'x': 8, 'y': 8, 'weight': 147}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427757.660124719] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m120, Segment: , Start: 1797427757.6598487
+[INFO] [1797427757.660372615] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427757.944726005] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427757.945915921] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m120, Segment: , End: 1797427757.944885
+[INFO] [1797427757.946142293] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m120, Segment: , Start: 1797427757.945941
+[INFO] [1797427757.946326017] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427758.197947970] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427758.198313950] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m120, Segment: , End: 1797427758.1981037
+[INFO] [1797427758.198492021] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m120, Segment: , Start: 1797427758.1983268
+[INFO] [1797427758.198669021] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427758.700261178] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427758.700581092] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m120, Segment: , End: 1797427758.7003732
+[INFO] [1797427758.700918733] [robot20.fragment_exec_node]: Executing task move_to(p120,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427758.701113899] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m120, Segment: , Start: 1797427758.7009313
+[INFO] [1797427758.701316361] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427758.985182548] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427758.985551526] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m120, Segment: , End: 1797427758.9852886
+[INFO] [1797427758.985921072] [robot20.fragment_exec_node]: Executing task unload_pack(p120). Params: {'x': 10, 'y': 10, 'weight': 147}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427758.986159720] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m120, Segment: , Start: 1797427758.9859362
+[INFO] [1797427758.986896659] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427759.237715588] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427759.238026830] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m120, Segment: , End: 1797427759.2378163
+[INFO] [1797427759.238233401] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m120, Segment: , Start: 1797427759.2380383
+[INFO] [1797427759.238433508] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427759.639192164] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427759.639748548] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m120, Segment: , End: 1797427759.6392996
+[INFO] [1797427759.640163993] [robot20.fragment_exec_node]: Execution of fragment fm120-77 completed!
+[INFO] [1797427770.647468030] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm121-77', 'mission': 'm121', 'state': 'assigned', 'wait': ['pack(o1-121,o2-121,o3-121,o4-121,o5-121,o6-121,o7-121,o8-121,o9-121,o10-121,o11-121,o12-121,o13-121,o14-121,o15-121,o16-121,o17-121,o18-121,o19-121,o20-121,o21-121,o22-121,o23-121,o24-121,o25-121)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p121)', 'params': {'x': 8, 'y': 8, 'weight': 144}}, {'name': 'move_to', 'label': 'move_to(p121,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p121)', 'params': {'x': 10, 'y': 10, 'weight': 144}}], 'arrive_timestamp': 1797427224, 'priority': 1, 'segment': ''}}
+[INFO] [1797427770.647988348] [robot20.fragment_exec_node]: Starting execution of fragment fm121-77...
+[INFO] [1797427770.648651348] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm121-77: ['pack(o1-121,o2-121,o3-121,o4-121,o5-121,o6-121,o7-121,o8-121,o9-121,o10-121,o11-121,o12-121,o13-121,o14-121,o15-121,o16-121,o17-121,o18-121,o19-121,o20-121,o21-121,o22-121,o23-121,o24-121,o25-121)']
+[INFO] [1797427772.650655919] [robot20.fragment_exec_node]: Executing task load_pack(p121). Params: {'x': 8, 'y': 8, 'weight': 144}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427772.651019620] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m121, Segment: , Start: 1797427772.6507425
+[INFO] [1797427772.651304999] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427772.935896481] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427772.936543909] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m121, Segment: , End: 1797427772.9360106
+[INFO] [1797427772.937005876] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m121, Segment: , Start: 1797427772.9365685
+[INFO] [1797427772.937463301] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427773.188979017] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427773.189285522] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m121, Segment: , End: 1797427773.189086
+[INFO] [1797427773.189464508] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m121, Segment: , Start: 1797427773.1892982
+[INFO] [1797427773.189657858] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427773.690761606] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427773.691048556] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m121, Segment: , End: 1797427773.690845
+[INFO] [1797427773.691369805] [robot20.fragment_exec_node]: Executing task move_to(p121,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427773.691558337] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m121, Segment: , Start: 1797427773.6913834
+[INFO] [1797427773.691758889] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427773.975425111] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427773.975969309] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m121, Segment: , End: 1797427773.9755254
+[INFO] [1797427773.976582874] [robot20.fragment_exec_node]: Executing task unload_pack(p121). Params: {'x': 10, 'y': 10, 'weight': 144}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427773.976858855] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m121, Segment: , Start: 1797427773.9766088
+[INFO] [1797427773.977055358] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427774.227585050] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427774.227879209] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m121, Segment: , End: 1797427774.2276714
+[INFO] [1797427774.228113129] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m121, Segment: , Start: 1797427774.2278893
+[INFO] [1797427774.228323335] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427774.628842237] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427774.629146291] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m121, Segment: , End: 1797427774.6289155
+[INFO] [1797427774.629520450] [robot20.fragment_exec_node]: Execution of fragment fm121-77 completed!
+[INFO] [1797427865.647851681] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm126-77', 'mission': 'm126', 'state': 'assigned', 'wait': ['pack(o1-126,o2-126,o3-126,o4-126,o5-126,o6-126,o7-126,o8-126,o9-126,o10-126,o11-126,o12-126,o13-126,o14-126,o15-126,o16-126,o17-126,o18-126,o19-126,o20-126,o21-126,o22-126,o23-126,o24-126,o25-126)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p126)', 'params': {'x': 8, 'y': 8, 'weight': 159}}, {'name': 'move_to', 'label': 'move_to(p126,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p126)', 'params': {'x': 10, 'y': 10, 'weight': 159}}], 'arrive_timestamp': 1797427233, 'priority': 1, 'segment': ''}}
+[INFO] [1797427865.648462795] [robot20.fragment_exec_node]: Starting execution of fragment fm126-77...
+[INFO] [1797427865.649190807] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm126-77: ['pack(o1-126,o2-126,o3-126,o4-126,o5-126,o6-126,o7-126,o8-126,o9-126,o10-126,o11-126,o12-126,o13-126,o14-126,o15-126,o16-126,o17-126,o18-126,o19-126,o20-126,o21-126,o22-126,o23-126,o24-126,o25-126)']
+[INFO] [1797427867.651681247] [robot20.fragment_exec_node]: Executing task load_pack(p126). Params: {'x': 8, 'y': 8, 'weight': 159}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427867.652113966] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m126, Segment: , Start: 1797427867.6517775
+[INFO] [1797427867.652353951] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427867.936355585] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427867.936806253] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m126, Segment: , End: 1797427867.9365246
+[INFO] [1797427867.937004142] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m126, Segment: , Start: 1797427867.9368196
+[INFO] [1797427867.937207783] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427868.188751167] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427868.189059115] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m126, Segment: , End: 1797427868.1888556
+[INFO] [1797427868.189247104] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m126, Segment: , Start: 1797427868.1890748
+[INFO] [1797427868.189427553] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427868.690071298] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427868.690419339] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m126, Segment: , End: 1797427868.6901555
+[INFO] [1797427868.690794098] [robot20.fragment_exec_node]: Executing task move_to(p126,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427868.690995044] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m126, Segment: , Start: 1797427868.690807
+[INFO] [1797427868.691207603] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427868.974574052] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427868.974849170] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m126, Segment: , End: 1797427868.9746537
+[INFO] [1797427868.975191595] [robot20.fragment_exec_node]: Executing task unload_pack(p126). Params: {'x': 10, 'y': 10, 'weight': 159}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427868.975385366] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m126, Segment: , Start: 1797427868.975208
+[INFO] [1797427868.975573951] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427869.227125407] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427869.228080820] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m126, Segment: , End: 1797427869.2272828
+[INFO] [1797427869.228263301] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m126, Segment: , Start: 1797427869.228094
+[INFO] [1797427869.228444111] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427869.630025799] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427869.630393245] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m126, Segment: , End: 1797427869.6301427
+[INFO] [1797427869.630772764] [robot20.fragment_exec_node]: Execution of fragment fm126-77 completed!
+[INFO] [1797427881.656911895] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm127-77', 'mission': 'm127', 'state': 'assigned', 'wait': ['pack(o1-127,o2-127,o3-127,o4-127,o5-127,o6-127,o7-127,o8-127,o9-127,o10-127,o11-127,o12-127,o13-127,o14-127,o15-127,o16-127,o17-127,o18-127,o19-127,o20-127,o21-127,o22-127,o23-127,o24-127,o25-127)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p127)', 'params': {'x': 8, 'y': 8, 'weight': 160}}, {'name': 'move_to', 'label': 'move_to(p127,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p127)', 'params': {'x': 10, 'y': 10, 'weight': 160}}], 'arrive_timestamp': 1797427235, 'priority': 1, 'segment': ''}}
+[INFO] [1797427881.657297145] [robot20.fragment_exec_node]: Starting execution of fragment fm127-77...
+[INFO] [1797427881.657817410] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm127-77: ['pack(o1-127,o2-127,o3-127,o4-127,o5-127,o6-127,o7-127,o8-127,o9-127,o10-127,o11-127,o12-127,o13-127,o14-127,o15-127,o16-127,o17-127,o18-127,o19-127,o20-127,o21-127,o22-127,o23-127,o24-127,o25-127)']
+[INFO] [1797427883.660368289] [robot20.fragment_exec_node]: Executing task load_pack(p127). Params: {'x': 8, 'y': 8, 'weight': 160}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427883.660766380] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m127, Segment: , Start: 1797427883.6604493
+[INFO] [1797427883.661142260] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427883.944925554] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427883.945844449] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m127, Segment: , End: 1797427883.945016
+[INFO] [1797427883.946171084] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m127, Segment: , Start: 1797427883.9459183
+[INFO] [1797427883.946380387] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427884.197935467] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427884.198592085] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m127, Segment: , End: 1797427884.19812
+[INFO] [1797427884.198774073] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m127, Segment: , Start: 1797427884.1986063
+[INFO] [1797427884.198952841] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427884.700351411] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427884.700770871] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m127, Segment: , End: 1797427884.7005086
+[INFO] [1797427884.701101808] [robot20.fragment_exec_node]: Executing task move_to(p127,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427884.701295587] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m127, Segment: , Start: 1797427884.701114
+[INFO] [1797427884.701500313] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427884.985581419] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427884.985993463] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m127, Segment: , End: 1797427884.9857163
+[INFO] [1797427884.986329331] [robot20.fragment_exec_node]: Executing task unload_pack(p127). Params: {'x': 10, 'y': 10, 'weight': 160}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427884.986590354] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m127, Segment: , Start: 1797427884.9863458
+[INFO] [1797427884.986775283] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427885.238327183] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427885.238773942] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m127, Segment: , End: 1797427885.2384806
+[INFO] [1797427885.238966686] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m127, Segment: , Start: 1797427885.2387996
+[INFO] [1797427885.239150008] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427885.639681280] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427885.640055009] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m127, Segment: , End: 1797427885.6397457
+[INFO] [1797427885.640550447] [robot20.fragment_exec_node]: Execution of fragment fm127-77 completed!
+[INFO] [1797427917.649940334] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm129-77', 'mission': 'm129', 'state': 'assigned', 'wait': ['pack(o1-129,o2-129,o3-129,o4-129,o5-129,o6-129,o7-129,o8-129,o9-129,o10-129,o11-129,o12-129,o13-129,o14-129,o15-129,o16-129,o17-129,o18-129,o19-129,o20-129,o21-129,o22-129,o23-129,o24-129,o25-129)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p129)', 'params': {'x': 8, 'y': 8, 'weight': 149}}, {'name': 'move_to', 'label': 'move_to(p129,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p129)', 'params': {'x': 10, 'y': 10, 'weight': 149}}], 'arrive_timestamp': 1797427239, 'priority': 1, 'segment': ''}}
+[INFO] [1797427917.650423142] [robot20.fragment_exec_node]: Starting execution of fragment fm129-77...
+[INFO] [1797427917.651125472] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm129-77: ['pack(o1-129,o2-129,o3-129,o4-129,o5-129,o6-129,o7-129,o8-129,o9-129,o10-129,o11-129,o12-129,o13-129,o14-129,o15-129,o16-129,o17-129,o18-129,o19-129,o20-129,o21-129,o22-129,o23-129,o24-129,o25-129)']
+[INFO] [1797427919.653493304] [robot20.fragment_exec_node]: Executing task load_pack(p129). Params: {'x': 8, 'y': 8, 'weight': 149}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427919.653784781] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m129, Segment: , Start: 1797427919.6535544
+[INFO] [1797427919.654032068] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427919.937752266] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427919.938395269] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m129, Segment: , End: 1797427919.9378638
+[INFO] [1797427919.938582562] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m129, Segment: , Start: 1797427919.9384053
+[INFO] [1797427919.938771836] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427920.190294066] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427920.190625187] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m129, Segment: , End: 1797427920.1904228
+[INFO] [1797427920.190805518] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m129, Segment: , Start: 1797427920.1906374
+[INFO] [1797427920.190986751] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427920.691515258] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427920.691803405] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m129, Segment: , End: 1797427920.6915848
+[INFO] [1797427920.692151270] [robot20.fragment_exec_node]: Executing task move_to(p129,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427920.692365044] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m129, Segment: , Start: 1797427920.692164
+[INFO] [1797427920.692578860] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427920.976264805] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427920.976722510] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m129, Segment: , End: 1797427920.9763696
+[INFO] [1797427920.977050213] [robot20.fragment_exec_node]: Executing task unload_pack(p129). Params: {'x': 10, 'y': 10, 'weight': 149}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427920.977251799] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m129, Segment: , Start: 1797427920.9770694
+[INFO] [1797427920.977477532] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427921.228957040] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427921.230110827] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m129, Segment: , End: 1797427921.2291486
+[INFO] [1797427921.230305831] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m129, Segment: , Start: 1797427921.2301342
+[INFO] [1797427921.230488920] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427921.632000923] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427921.632341774] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m129, Segment: , End: 1797427921.632123
+[INFO] [1797427921.632718717] [robot20.fragment_exec_node]: Execution of fragment fm129-77 completed!
+[INFO] [1797427940.647152768] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm130-77', 'mission': 'm130', 'state': 'assigned', 'wait': ['pack(o1-130,o2-130,o3-130,o4-130,o5-130,o6-130,o7-130,o8-130,o9-130,o10-130,o11-130,o12-130,o13-130,o14-130,o15-130,o16-130,o17-130,o18-130,o19-130,o20-130,o21-130,o22-130,o23-130,o24-130,o25-130)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p130)', 'params': {'x': 8, 'y': 8, 'weight': 157}}, {'name': 'move_to', 'label': 'move_to(p130,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p130)', 'params': {'x': 10, 'y': 10, 'weight': 157}}], 'arrive_timestamp': 1797427241, 'priority': 1, 'segment': ''}}
+[INFO] [1797427940.647644343] [robot20.fragment_exec_node]: Starting execution of fragment fm130-77...
+[INFO] [1797427940.648409886] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm130-77: ['pack(o1-130,o2-130,o3-130,o4-130,o5-130,o6-130,o7-130,o8-130,o9-130,o10-130,o11-130,o12-130,o13-130,o14-130,o15-130,o16-130,o17-130,o18-130,o19-130,o20-130,o21-130,o22-130,o23-130,o24-130,o25-130)']
+[INFO] [1797427942.653989830] [robot20.fragment_exec_node]: Executing task load_pack(p130). Params: {'x': 8, 'y': 8, 'weight': 157}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427942.654342189] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m130, Segment: , Start: 1797427942.654082
+[INFO] [1797427942.654603402] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797427942.939364571] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427942.940053766] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m130, Segment: , End: 1797427942.9395308
+[INFO] [1797427942.940242111] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m130, Segment: , Start: 1797427942.9400744
+[INFO] [1797427942.940419275] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427943.191498216] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427943.192164299] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m130, Segment: , End: 1797427943.191617
+[INFO] [1797427943.192705248] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m130, Segment: , Start: 1797427943.1922174
+[INFO] [1797427943.193073862] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797427943.693811896] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797427943.694324890] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m130, Segment: , End: 1797427943.6939073
+[INFO] [1797427943.694871881] [robot20.fragment_exec_node]: Executing task move_to(p130,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797427943.695164567] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m130, Segment: , Start: 1797427943.6948903
+[INFO] [1797427943.695368781] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797427943.978733749] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797427943.979026780] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m130, Segment: , End: 1797427943.9788234
+[INFO] [1797427943.979382064] [robot20.fragment_exec_node]: Executing task unload_pack(p130). Params: {'x': 10, 'y': 10, 'weight': 157}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797427943.979579887] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m130, Segment: , Start: 1797427943.9793994
+[INFO] [1797427943.979781593] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797427944.230978394] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797427944.231279893] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m130, Segment: , End: 1797427944.2310743
+[INFO] [1797427944.231470940] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m130, Segment: , Start: 1797427944.231293
+[INFO] [1797427944.231660725] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797427944.632651561] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797427944.633181582] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m130, Segment: , End: 1797427944.6327572
+[INFO] [1797427944.633564762] [robot20.fragment_exec_node]: Execution of fragment fm130-77 completed!
+[INFO] [1797428028.646769584] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm135-77', 'mission': 'm135', 'state': 'assigned', 'wait': ['pack(o1-135,o2-135,o3-135,o4-135,o5-135,o6-135,o7-135,o8-135,o9-135,o10-135,o11-135,o12-135,o13-135,o14-135,o15-135,o16-135,o17-135,o18-135,o19-135,o20-135,o21-135,o22-135,o23-135,o24-135,o25-135)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p135)', 'params': {'x': 8, 'y': 8, 'weight': 143}}, {'name': 'move_to', 'label': 'move_to(p135,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p135)', 'params': {'x': 10, 'y': 10, 'weight': 143}}], 'arrive_timestamp': 1797427250, 'priority': 1, 'segment': ''}}
+[INFO] [1797428028.647190627] [robot20.fragment_exec_node]: Starting execution of fragment fm135-77...
+[INFO] [1797428028.648862840] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm135-77: ['pack(o1-135,o2-135,o3-135,o4-135,o5-135,o6-135,o7-135,o8-135,o9-135,o10-135,o11-135,o12-135,o13-135,o14-135,o15-135,o16-135,o17-135,o18-135,o19-135,o20-135,o21-135,o22-135,o23-135,o24-135,o25-135)']
+[INFO] [1797428030.652806915] [robot20.fragment_exec_node]: Executing task load_pack(p135). Params: {'x': 8, 'y': 8, 'weight': 143}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428030.655334273] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m135, Segment: , Start: 1797428030.6529148
+[INFO] [1797428030.655677242] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428030.939555308] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428030.939837219] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m135, Segment: , End: 1797428030.939638
+[INFO] [1797428030.940012611] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m135, Segment: , Start: 1797428030.9398491
+[INFO] [1797428030.940196898] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428031.191879005] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428031.192282045] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m135, Segment: , End: 1797428031.1920228
+[INFO] [1797428031.192458683] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m135, Segment: , Start: 1797428031.1922944
+[INFO] [1797428031.192635905] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428031.693974086] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428031.694372120] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m135, Segment: , End: 1797428031.6941059
+[INFO] [1797428031.694699984] [robot20.fragment_exec_node]: Executing task move_to(p135,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428031.694890615] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m135, Segment: , Start: 1797428031.6947124
+[INFO] [1797428031.695096637] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428031.978717533] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428031.979187937] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m135, Segment: , End: 1797428031.9788349
+[INFO] [1797428031.979570288] [robot20.fragment_exec_node]: Executing task unload_pack(p135). Params: {'x': 10, 'y': 10, 'weight': 143}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428031.979770699] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m135, Segment: , Start: 1797428031.9795856
+[INFO] [1797428031.979965693] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428032.231013426] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428032.231329082] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m135, Segment: , End: 1797428032.2311227
+[INFO] [1797428032.231506147] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m135, Segment: , Start: 1797428032.2313418
+[INFO] [1797428032.231684011] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428032.633231566] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428032.633557693] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m135, Segment: , End: 1797428032.6333404
+[INFO] [1797428032.633894582] [robot20.fragment_exec_node]: Execution of fragment fm135-77 completed!
+[INFO] [1797428085.646913211] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm138-77', 'mission': 'm138', 'state': 'assigned', 'wait': ['pack(o1-138,o2-138,o3-138,o4-138,o5-138,o6-138,o7-138,o8-138,o9-138,o10-138,o11-138,o12-138,o13-138,o14-138,o15-138,o16-138,o17-138,o18-138,o19-138,o20-138,o21-138,o22-138,o23-138,o24-138,o25-138)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p138)', 'params': {'x': 8, 'y': 8, 'weight': 159}}, {'name': 'move_to', 'label': 'move_to(p138,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p138)', 'params': {'x': 10, 'y': 10, 'weight': 159}}], 'arrive_timestamp': 1797427255, 'priority': 1, 'segment': ''}}
+[INFO] [1797428085.649102568] [robot20.fragment_exec_node]: Starting execution of fragment fm138-77...
+[INFO] [1797428085.649803077] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm138-77: ['pack(o1-138,o2-138,o3-138,o4-138,o5-138,o6-138,o7-138,o8-138,o9-138,o10-138,o11-138,o12-138,o13-138,o14-138,o15-138,o16-138,o17-138,o18-138,o19-138,o20-138,o21-138,o22-138,o23-138,o24-138,o25-138)']
+[INFO] [1797428087.654196545] [robot20.fragment_exec_node]: Executing task load_pack(p138). Params: {'x': 8, 'y': 8, 'weight': 159}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428087.654499805] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m138, Segment: , Start: 1797428087.6542737
+[INFO] [1797428087.654720299] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428087.938312018] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428087.938757153] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m138, Segment: , End: 1797428087.9384139
+[INFO] [1797428087.939086751] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m138, Segment: , Start: 1797428087.9387717
+[INFO] [1797428087.939413311] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428088.191033320] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428088.191591282] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m138, Segment: , End: 1797428088.1912544
+[INFO] [1797428088.191842888] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m138, Segment: , Start: 1797428088.191612
+[INFO] [1797428088.192096463] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428088.693491453] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428088.693799105] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m138, Segment: , End: 1797428088.6935833
+[INFO] [1797428088.694136450] [robot20.fragment_exec_node]: Executing task move_to(p138,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428088.694331687] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m138, Segment: , Start: 1797428088.6941507
+[INFO] [1797428088.694573780] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428088.977953364] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428088.978257220] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m138, Segment: , End: 1797428088.978042
+[INFO] [1797428088.978586265] [robot20.fragment_exec_node]: Executing task unload_pack(p138). Params: {'x': 10, 'y': 10, 'weight': 159}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428088.978782184] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m138, Segment: , Start: 1797428088.9786017
+[INFO] [1797428088.978977884] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428089.230544104] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428089.230888299] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m138, Segment: , End: 1797428089.230675
+[INFO] [1797428089.231070718] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m138, Segment: , Start: 1797428089.2309005
+[INFO] [1797428089.231250682] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428089.633192389] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428089.634394215] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m138, Segment: , End: 1797428089.6333513
+[INFO] [1797428089.634918322] [robot20.fragment_exec_node]: Execution of fragment fm138-77 completed!
+[INFO] [1797428098.660766198] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm139-77', 'mission': 'm139', 'state': 'assigned', 'wait': ['pack(o1-139,o2-139,o3-139,o4-139,o5-139,o6-139,o7-139,o8-139,o9-139,o10-139,o11-139,o12-139,o13-139,o14-139,o15-139,o16-139,o17-139,o18-139,o19-139,o20-139,o21-139,o22-139,o23-139,o24-139,o25-139)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p139)', 'params': {'x': 8, 'y': 8, 'weight': 122}}, {'name': 'move_to', 'label': 'move_to(p139,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p139)', 'params': {'x': 10, 'y': 10, 'weight': 122}}], 'arrive_timestamp': 1797427257, 'priority': 1, 'segment': ''}}
+[INFO] [1797428098.661309323] [robot20.fragment_exec_node]: Starting execution of fragment fm139-77...
+[INFO] [1797428098.663515350] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm139-77: ['pack(o1-139,o2-139,o3-139,o4-139,o5-139,o6-139,o7-139,o8-139,o9-139,o10-139,o11-139,o12-139,o13-139,o14-139,o15-139,o16-139,o17-139,o18-139,o19-139,o20-139,o21-139,o22-139,o23-139,o24-139,o25-139)']
+[INFO] [1797428100.667287877] [robot20.fragment_exec_node]: Executing task load_pack(p139). Params: {'x': 8, 'y': 8, 'weight': 122}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428100.667660373] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m139, Segment: , Start: 1797428100.6674056
+[INFO] [1797428100.667902854] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428100.952202559] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428100.952520410] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m139, Segment: , End: 1797428100.952316
+[INFO] [1797428100.952695378] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m139, Segment: , Start: 1797428100.9525325
+[INFO] [1797428100.952867669] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428101.203844633] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428101.204178798] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m139, Segment: , End: 1797428101.2039375
+[INFO] [1797428101.204393082] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m139, Segment: , Start: 1797428101.2041934
+[INFO] [1797428101.204607001] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428101.706139603] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428101.706978577] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m139, Segment: , End: 1797428101.7063205
+[INFO] [1797428101.707301662] [robot20.fragment_exec_node]: Executing task move_to(p139,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428101.707557044] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m139, Segment: , Start: 1797428101.7073202
+[INFO] [1797428101.707855713] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428101.992057615] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428101.992562665] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m139, Segment: , End: 1797428101.9922512
+[INFO] [1797428101.992921839] [robot20.fragment_exec_node]: Executing task unload_pack(p139). Params: {'x': 10, 'y': 10, 'weight': 122}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428101.993135881] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m139, Segment: , Start: 1797428101.9929445
+[INFO] [1797428101.993334324] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428102.244826719] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428102.246107779] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m139, Segment: , End: 1797428102.24502
+[INFO] [1797428102.246830617] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m139, Segment: , Start: 1797428102.246152
+[INFO] [1797428102.247010714] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428102.650286692] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428102.650631193] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m139, Segment: , End: 1797428102.650348
+[INFO] [1797428102.651053073] [robot20.fragment_exec_node]: Execution of fragment fm139-77 completed!
+[INFO] [1797428138.649515112] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm141-77', 'mission': 'm141', 'state': 'assigned', 'wait': ['pack(o1-141,o2-141,o3-141,o4-141,o5-141,o6-141,o7-141,o8-141,o9-141,o10-141,o11-141,o12-141,o13-141,o14-141,o15-141,o16-141,o17-141,o18-141,o19-141,o20-141,o21-141,o22-141,o23-141,o24-141,o25-141)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p141)', 'params': {'x': 8, 'y': 8, 'weight': 154}}, {'name': 'move_to', 'label': 'move_to(p141,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p141)', 'params': {'x': 10, 'y': 10, 'weight': 154}}], 'arrive_timestamp': 1797427260, 'priority': 1, 'segment': ''}}
+[INFO] [1797428138.653346562] [robot20.fragment_exec_node]: Starting execution of fragment fm141-77...
+[INFO] [1797428138.654005515] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm141-77: ['pack(o1-141,o2-141,o3-141,o4-141,o5-141,o6-141,o7-141,o8-141,o9-141,o10-141,o11-141,o12-141,o13-141,o14-141,o15-141,o16-141,o17-141,o18-141,o19-141,o20-141,o21-141,o22-141,o23-141,o24-141,o25-141)']
+[INFO] [1797428140.655820090] [robot20.fragment_exec_node]: Executing task load_pack(p141). Params: {'x': 8, 'y': 8, 'weight': 154}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428140.656144134] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m141, Segment: , Start: 1797428140.6559207
+[INFO] [1797428140.656382397] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428140.941039578] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428140.942139963] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m141, Segment: , End: 1797428140.9412184
+[INFO] [1797428140.942406568] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m141, Segment: , Start: 1797428140.94216
+[INFO] [1797428140.942592519] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428141.193548024] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428141.193879906] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m141, Segment: , End: 1797428141.1936386
+[INFO] [1797428141.194086979] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m141, Segment: , Start: 1797428141.1938937
+[INFO] [1797428141.194281391] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428141.694925408] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428141.695429605] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m141, Segment: , End: 1797428141.6950188
+[INFO] [1797428141.695815213] [robot20.fragment_exec_node]: Executing task move_to(p141,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428141.696010396] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m141, Segment: , Start: 1797428141.6958292
+[INFO] [1797428141.696213657] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428141.980055875] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428141.980813046] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m141, Segment: , End: 1797428141.9802032
+[INFO] [1797428141.981370714] [robot20.fragment_exec_node]: Executing task unload_pack(p141). Params: {'x': 10, 'y': 10, 'weight': 154}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428141.981562058] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m141, Segment: , Start: 1797428141.9813862
+[INFO] [1797428141.981751551] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428142.233113445] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428142.233402436] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m141, Segment: , End: 1797428142.2332032
+[INFO] [1797428142.233574674] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m141, Segment: , Start: 1797428142.2334137
+[INFO] [1797428142.233751746] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428142.635012156] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428142.635306284] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m141, Segment: , End: 1797428142.6350992
+[INFO] [1797428142.635666193] [robot20.fragment_exec_node]: Execution of fragment fm141-77 completed!
+[INFO] [1797428280.649632664] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm149-77', 'mission': 'm149', 'state': 'assigned', 'wait': ['pack(o1-149,o2-149,o3-149,o4-149,o5-149,o6-149,o7-149,o8-149,o9-149,o10-149,o11-149,o12-149,o13-149,o14-149,o15-149,o16-149,o17-149,o18-149,o19-149,o20-149,o21-149,o22-149,o23-149,o24-149,o25-149)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p149)', 'params': {'x': 8, 'y': 8, 'weight': 147}}, {'name': 'move_to', 'label': 'move_to(p149,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p149)', 'params': {'x': 10, 'y': 10, 'weight': 147}}], 'arrive_timestamp': 1797427275, 'priority': 1, 'segment': ''}}
+[INFO] [1797428280.650146470] [robot20.fragment_exec_node]: Starting execution of fragment fm149-77...
+[INFO] [1797428280.652835186] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm149-77: ['pack(o1-149,o2-149,o3-149,o4-149,o5-149,o6-149,o7-149,o8-149,o9-149,o10-149,o11-149,o12-149,o13-149,o14-149,o15-149,o16-149,o17-149,o18-149,o19-149,o20-149,o21-149,o22-149,o23-149,o24-149,o25-149)']
+[INFO] [1797428282.655099350] [robot20.fragment_exec_node]: Executing task load_pack(p149). Params: {'x': 8, 'y': 8, 'weight': 147}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428282.655453308] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m149, Segment: , Start: 1797428282.6551702
+[INFO] [1797428282.655727016] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428282.940145667] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428282.940717926] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m149, Segment: , End: 1797428282.9403043
+[INFO] [1797428282.940896010] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m149, Segment: , Start: 1797428282.9407291
+[INFO] [1797428282.941073449] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428283.192597158] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428283.192924659] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m149, Segment: , End: 1797428283.192708
+[INFO] [1797428283.193123553] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m149, Segment: , Start: 1797428283.192936
+[INFO] [1797428283.193317189] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428283.694159696] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428283.694602023] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m149, Segment: , End: 1797428283.6942992
+[INFO] [1797428283.694957919] [robot20.fragment_exec_node]: Executing task move_to(p149,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428283.695158715] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m149, Segment: , Start: 1797428283.69497
+[INFO] [1797428283.695366760] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428283.979463810] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428283.979792977] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m149, Segment: , End: 1797428283.979557
+[INFO] [1797428283.980154840] [robot20.fragment_exec_node]: Executing task unload_pack(p149). Params: {'x': 10, 'y': 10, 'weight': 147}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428283.980366935] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m149, Segment: , Start: 1797428283.9801707
+[INFO] [1797428283.980573603] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428284.232443599] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428284.233617739] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m149, Segment: , End: 1797428284.2326152
+[INFO] [1797428284.233824675] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m149, Segment: , Start: 1797428284.2336404
+[INFO] [1797428284.234014037] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428284.634701051] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428284.635030924] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m149, Segment: , End: 1797428284.634811
+[INFO] [1797428284.635403669] [robot20.fragment_exec_node]: Execution of fragment fm149-77 completed!
+[INFO] [1797428411.650868521] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm306-77', 'mission': 'm306', 'state': 'assigned', 'wait': ['pack(o1-306,o2-306,o3-306,o4-306,o5-306,o6-306,o7-306,o8-306,o9-306,o10-306,o11-306,o12-306,o13-306,o14-306,o15-306,o16-306,o17-306,o18-306,o19-306,o20-306,o21-306,o22-306,o23-306,o24-306,o25-306)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p306)', 'params': {'x': 8, 'y': 8, 'weight': 139}}, {'name': 'move_to', 'label': 'move_to(p306,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p306)', 'params': {'x': 10, 'y': 10, 'weight': 139}}], 'arrive_timestamp': 1797427288, 'priority': 1, 'segment': ''}}
+[INFO] [1797428411.652724982] [robot20.fragment_exec_node]: Starting execution of fragment fm306-77...
+[INFO] [1797428411.653479149] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm306-77: ['pack(o1-306,o2-306,o3-306,o4-306,o5-306,o6-306,o7-306,o8-306,o9-306,o10-306,o11-306,o12-306,o13-306,o14-306,o15-306,o16-306,o17-306,o18-306,o19-306,o20-306,o21-306,o22-306,o23-306,o24-306,o25-306)']
+[INFO] [1797428413.655726744] [robot20.fragment_exec_node]: Executing task load_pack(p306). Params: {'x': 8, 'y': 8, 'weight': 139}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428413.656135652] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m306, Segment: , Start: 1797428413.655818
+[INFO] [1797428413.656489336] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428413.940046317] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428413.940475001] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m306, Segment: , End: 1797428413.94016
+[INFO] [1797428413.940785517] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m306, Segment: , Start: 1797428413.940498
+[INFO] [1797428413.941101588] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428414.192360004] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428414.192717619] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m306, Segment: , End: 1797428414.1924539
+[INFO] [1797428414.192957420] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m306, Segment: , Start: 1797428414.1927314
+[INFO] [1797428414.193187653] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428414.694711441] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428414.695195115] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m306, Segment: , End: 1797428414.6948612
+[INFO] [1797428414.695490538] [robot20.fragment_exec_node]: Executing task move_to(p306,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428414.695665826] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m306, Segment: , Start: 1797428414.695502
+[INFO] [1797428414.695849748] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428414.980150614] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428414.980467769] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m306, Segment: , End: 1797428414.980258
+[INFO] [1797428414.980796162] [robot20.fragment_exec_node]: Executing task unload_pack(p306). Params: {'x': 10, 'y': 10, 'weight': 139}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428414.980987934] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m306, Segment: , Start: 1797428414.9808118
+[INFO] [1797428414.981184370] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428415.232397447] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428415.232760388] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m306, Segment: , End: 1797428415.2325003
+[INFO] [1797428415.232987798] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m306, Segment: , Start: 1797428415.2327735
+[INFO] [1797428415.233205049] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428415.633715355] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428415.634001532] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m306, Segment: , End: 1797428415.633799
+[INFO] [1797428415.634375454] [robot20.fragment_exec_node]: Execution of fragment fm306-77 completed!
+[INFO] [1797428567.647595338] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm315-77', 'mission': 'm315', 'state': 'assigned', 'wait': ['pack(o1-315,o2-315,o3-315,o4-315,o5-315,o6-315,o7-315,o8-315,o9-315,o10-315,o11-315,o12-315,o13-315,o14-315,o15-315,o16-315,o17-315,o18-315,o19-315,o20-315,o21-315,o22-315,o23-315,o24-315,o25-315)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p315)', 'params': {'x': 8, 'y': 8, 'weight': 152}}, {'name': 'move_to', 'label': 'move_to(p315,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p315)', 'params': {'x': 10, 'y': 10, 'weight': 152}}], 'arrive_timestamp': 1797427304, 'priority': 1, 'segment': ''}}
+[INFO] [1797428567.647903466] [robot20.fragment_exec_node]: Starting execution of fragment fm315-77...
+[INFO] [1797428567.648836092] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm315-77: ['pack(o1-315,o2-315,o3-315,o4-315,o5-315,o6-315,o7-315,o8-315,o9-315,o10-315,o11-315,o12-315,o13-315,o14-315,o15-315,o16-315,o17-315,o18-315,o19-315,o20-315,o21-315,o22-315,o23-315,o24-315,o25-315)']
+[INFO] [1797428569.650763316] [robot20.fragment_exec_node]: Executing task load_pack(p315). Params: {'x': 8, 'y': 8, 'weight': 152}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428569.651111657] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m315, Segment: , Start: 1797428569.6508405
+[INFO] [1797428569.651375184] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428569.935518488] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428569.935800963] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m315, Segment: , End: 1797428569.9356017
+[INFO] [1797428569.935978757] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m315, Segment: , Start: 1797428569.9358134
+[INFO] [1797428569.936161039] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428570.187451208] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428570.187756972] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m315, Segment: , End: 1797428570.1875503
+[INFO] [1797428570.187934864] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m315, Segment: , Start: 1797428570.187769
+[INFO] [1797428570.188119365] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428570.688782579] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428570.689177081] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m315, Segment: , End: 1797428570.6888814
+[INFO] [1797428570.689650695] [robot20.fragment_exec_node]: Executing task move_to(p315,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428570.689979455] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m315, Segment: , Start: 1797428570.689699
+[INFO] [1797428570.690208292] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428570.973696583] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428570.974099732] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m315, Segment: , End: 1797428570.9737859
+[INFO] [1797428570.974604641] [robot20.fragment_exec_node]: Executing task unload_pack(p315). Params: {'x': 10, 'y': 10, 'weight': 152}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428570.975019922] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m315, Segment: , Start: 1797428570.9746296
+[INFO] [1797428570.975315046] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428571.226995585] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428571.227690456] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m315, Segment: , End: 1797428571.2271454
+[INFO] [1797428571.227876963] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m315, Segment: , Start: 1797428571.2277033
+[INFO] [1797428571.228073289] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428571.629568216] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428571.629888650] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m315, Segment: , End: 1797428571.6296809
+[INFO] [1797428571.630243992] [robot20.fragment_exec_node]: Execution of fragment fm315-77 completed!
+[INFO] [1797428590.650969572] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm316-77', 'mission': 'm316', 'state': 'assigned', 'wait': ['pack(o1-316,o2-316,o3-316,o4-316,o5-316,o6-316,o7-316,o8-316,o9-316,o10-316,o11-316,o12-316,o13-316,o14-316,o15-316,o16-316,o17-316,o18-316,o19-316,o20-316,o21-316,o22-316,o23-316,o24-316,o25-316)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p316)', 'params': {'x': 8, 'y': 8, 'weight': 146}}, {'name': 'move_to', 'label': 'move_to(p316,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p316)', 'params': {'x': 10, 'y': 10, 'weight': 146}}], 'arrive_timestamp': 1797427306, 'priority': 1, 'segment': ''}}
+[INFO] [1797428590.653075982] [robot20.fragment_exec_node]: Starting execution of fragment fm316-77...
+[INFO] [1797428590.653801121] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm316-77: ['pack(o1-316,o2-316,o3-316,o4-316,o5-316,o6-316,o7-316,o8-316,o9-316,o10-316,o11-316,o12-316,o13-316,o14-316,o15-316,o16-316,o17-316,o18-316,o19-316,o20-316,o21-316,o22-316,o23-316,o24-316,o25-316)']
+[INFO] [1797428592.655740264] [robot20.fragment_exec_node]: Executing task load_pack(p316). Params: {'x': 8, 'y': 8, 'weight': 146}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428592.656157727] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m316, Segment: , Start: 1797428592.6558182
+[INFO] [1797428592.656451991] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428592.940860616] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428592.941473038] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m316, Segment: , End: 1797428592.9410176
+[INFO] [1797428592.941654128] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m316, Segment: , Start: 1797428592.9414864
+[INFO] [1797428592.941847272] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428593.192762186] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428593.193246459] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m316, Segment: , End: 1797428593.1928606
+[INFO] [1797428593.193601035] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m316, Segment: , Start: 1797428593.1932647
+[INFO] [1797428593.193954345] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428593.695154894] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428593.695436001] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m316, Segment: , End: 1797428593.6952353
+[INFO] [1797428593.695723379] [robot20.fragment_exec_node]: Executing task move_to(p316,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428593.695902645] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m316, Segment: , Start: 1797428593.6957347
+[INFO] [1797428593.696098165] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428593.979459746] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428593.979737067] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m316, Segment: , End: 1797428593.9795387
+[INFO] [1797428593.980136706] [robot20.fragment_exec_node]: Executing task unload_pack(p316). Params: {'x': 10, 'y': 10, 'weight': 146}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428593.980414254] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m316, Segment: , Start: 1797428593.9801638
+[INFO] [1797428593.980617488] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428594.231302661] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428594.231638648] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m316, Segment: , End: 1797428594.2314181
+[INFO] [1797428594.231831273] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m316, Segment: , Start: 1797428594.2316504
+[INFO] [1797428594.232049664] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428594.632742039] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428594.633148770] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m316, Segment: , End: 1797428594.632865
+[INFO] [1797428594.633609566] [robot20.fragment_exec_node]: Execution of fragment fm316-77 completed!
+[INFO] [1797428695.645656557] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm322-77', 'mission': 'm322', 'state': 'assigned', 'wait': ['pack(o1-322,o2-322,o3-322,o4-322,o5-322,o6-322,o7-322,o8-322,o9-322,o10-322,o11-322,o12-322,o13-322,o14-322,o15-322,o16-322,o17-322,o18-322,o19-322,o20-322,o21-322,o22-322,o23-322,o24-322,o25-322)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p322)', 'params': {'x': 8, 'y': 8, 'weight': 159}}, {'name': 'move_to', 'label': 'move_to(p322,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p322)', 'params': {'x': 10, 'y': 10, 'weight': 159}}], 'arrive_timestamp': 1797427316, 'priority': 1, 'segment': ''}}
+[INFO] [1797428695.645985050] [robot20.fragment_exec_node]: Starting execution of fragment fm322-77...
+[INFO] [1797428695.647894682] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm322-77: ['pack(o1-322,o2-322,o3-322,o4-322,o5-322,o6-322,o7-322,o8-322,o9-322,o10-322,o11-322,o12-322,o13-322,o14-322,o15-322,o16-322,o17-322,o18-322,o19-322,o20-322,o21-322,o22-322,o23-322,o24-322,o25-322)']
+[INFO] [1797428697.650762606] [robot20.fragment_exec_node]: Executing task load_pack(p322). Params: {'x': 8, 'y': 8, 'weight': 159}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428697.651186974] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m322, Segment: , Start: 1797428697.650851
+[INFO] [1797428697.651501713] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428697.936239867] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428697.936734218] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m322, Segment: , End: 1797428697.9364018
+[INFO] [1797428697.936912674] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m322, Segment: , Start: 1797428697.936747
+[INFO] [1797428697.937117487] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428698.188753866] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428698.189471035] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m322, Segment: , End: 1797428698.1889305
+[INFO] [1797428698.189659697] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m322, Segment: , Start: 1797428698.1894832
+[INFO] [1797428698.189849789] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428698.691571335] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428698.692662844] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m322, Segment: , End: 1797428698.691741
+[INFO] [1797428698.693046909] [robot20.fragment_exec_node]: Executing task move_to(p322,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428698.693241661] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m322, Segment: , Start: 1797428698.6930668
+[INFO] [1797428698.693440454] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428698.977822558] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428698.978558394] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m322, Segment: , End: 1797428698.9779778
+[INFO] [1797428698.978897157] [robot20.fragment_exec_node]: Executing task unload_pack(p322). Params: {'x': 10, 'y': 10, 'weight': 159}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428698.979098946] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m322, Segment: , Start: 1797428698.978915
+[INFO] [1797428698.979291032] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428699.230523334] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428699.230816034] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m322, Segment: , End: 1797428699.230611
+[INFO] [1797428699.230997841] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m322, Segment: , Start: 1797428699.2308285
+[INFO] [1797428699.231187943] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428699.632455293] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428699.632787748] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m322, Segment: , End: 1797428699.6325462
+[INFO] [1797428699.633215914] [robot20.fragment_exec_node]: Execution of fragment fm322-77 completed!
+[INFO] [1797428765.648737622] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm326-77', 'mission': 'm326', 'state': 'assigned', 'wait': ['pack(o1-326,o2-326,o3-326,o4-326,o5-326,o6-326,o7-326,o8-326,o9-326,o10-326,o11-326,o12-326,o13-326,o14-326,o15-326,o16-326,o17-326,o18-326,o19-326,o20-326,o21-326,o22-326,o23-326,o24-326,o25-326)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p326)', 'params': {'x': 8, 'y': 8, 'weight': 120}}, {'name': 'move_to', 'label': 'move_to(p326,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p326)', 'params': {'x': 10, 'y': 10, 'weight': 120}}], 'arrive_timestamp': 1797427324, 'priority': 1, 'segment': ''}}
+[INFO] [1797428765.650237309] [robot20.fragment_exec_node]: Starting execution of fragment fm326-77...
+[INFO] [1797428765.653116287] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm326-77: ['pack(o1-326,o2-326,o3-326,o4-326,o5-326,o6-326,o7-326,o8-326,o9-326,o10-326,o11-326,o12-326,o13-326,o14-326,o15-326,o16-326,o17-326,o18-326,o19-326,o20-326,o21-326,o22-326,o23-326,o24-326,o25-326)']
+[INFO] [1797428767.655913878] [robot20.fragment_exec_node]: Executing task load_pack(p326). Params: {'x': 8, 'y': 8, 'weight': 120}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428767.656234137] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m326, Segment: , Start: 1797428767.656014
+[INFO] [1797428767.656446438] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428767.940169281] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428767.940660975] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m326, Segment: , End: 1797428767.940279
+[INFO] [1797428767.941026128] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m326, Segment: , Start: 1797428767.9406803
+[INFO] [1797428767.941395023] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428768.192678109] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428768.193525835] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m326, Segment: , End: 1797428768.1928396
+[INFO] [1797428768.193950873] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m326, Segment: , Start: 1797428768.1936386
+[INFO] [1797428768.194250800] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428768.695769391] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428768.696087067] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m326, Segment: , End: 1797428768.6958632
+[INFO] [1797428768.696398609] [robot20.fragment_exec_node]: Executing task move_to(p326,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428768.696586034] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m326, Segment: , Start: 1797428768.6964111
+[INFO] [1797428768.696775247] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428768.980179832] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428768.980484807] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m326, Segment: , End: 1797428768.9802883
+[INFO] [1797428768.980819262] [robot20.fragment_exec_node]: Executing task unload_pack(p326). Params: {'x': 10, 'y': 10, 'weight': 120}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428768.981012246] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m326, Segment: , Start: 1797428768.980833
+[INFO] [1797428768.981228698] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428769.232708877] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428769.233002214] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m326, Segment: , End: 1797428769.232798
+[INFO] [1797428769.233182779] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m326, Segment: , Start: 1797428769.233013
+[INFO] [1797428769.233361191] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428769.633921343] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428769.634267342] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m326, Segment: , End: 1797428769.634006
+[INFO] [1797428769.634661011] [robot20.fragment_exec_node]: Execution of fragment fm326-77 completed!
+[INFO] [1797428915.682391846] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm334-77', 'mission': 'm334', 'state': 'assigned', 'wait': ['pack(o1-334,o2-334,o3-334,o4-334,o5-334,o6-334,o7-334,o8-334,o9-334,o10-334,o11-334,o12-334,o13-334,o14-334,o15-334,o16-334,o17-334,o18-334,o19-334,o20-334,o21-334,o22-334,o23-334,o24-334,o25-334)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p334)', 'params': {'x': 8, 'y': 8, 'weight': 148}}, {'name': 'move_to', 'label': 'move_to(p334,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p334)', 'params': {'x': 10, 'y': 10, 'weight': 148}}], 'arrive_timestamp': 1797427338, 'priority': 1, 'segment': ''}}
+[INFO] [1797428915.686132214] [robot20.fragment_exec_node]: Starting execution of fragment fm334-77...
+[INFO] [1797428915.690012088] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm334-77: ['pack(o1-334,o2-334,o3-334,o4-334,o5-334,o6-334,o7-334,o8-334,o9-334,o10-334,o11-334,o12-334,o13-334,o14-334,o15-334,o16-334,o17-334,o18-334,o19-334,o20-334,o21-334,o22-334,o23-334,o24-334,o25-334)']
+[INFO] [1797428917.692748652] [robot20.fragment_exec_node]: Executing task load_pack(p334). Params: {'x': 8, 'y': 8, 'weight': 148}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428917.693141983] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m334, Segment: , Start: 1797428917.6928303
+[INFO] [1797428917.693408377] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428917.977348992] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428917.977793330] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m334, Segment: , End: 1797428917.9774454
+[INFO] [1797428917.978125591] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m334, Segment: , Start: 1797428917.977809
+[INFO] [1797428917.978450950] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428918.229989220] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428918.230397827] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m334, Segment: , End: 1797428918.2301307
+[INFO] [1797428918.230641518] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m334, Segment: , Start: 1797428918.2304177
+[INFO] [1797428918.230879685] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428918.731433504] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428918.731692007] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m334, Segment: , End: 1797428918.7314916
+[INFO] [1797428918.732027141] [robot20.fragment_exec_node]: Executing task move_to(p334,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428918.732233665] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m334, Segment: , Start: 1797428918.7320392
+[INFO] [1797428918.732443680] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428919.016384214] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428919.016728456] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m334, Segment: , End: 1797428919.016477
+[INFO] [1797428919.017115534] [robot20.fragment_exec_node]: Executing task unload_pack(p334). Params: {'x': 10, 'y': 10, 'weight': 148}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428919.017350956] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m334, Segment: , Start: 1797428919.0171337
+[INFO] [1797428919.017547420] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428919.269096285] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428919.269424197] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m334, Segment: , End: 1797428919.26921
+[INFO] [1797428919.269599674] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m334, Segment: , Start: 1797428919.2694354
+[INFO] [1797428919.269778243] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428919.671007143] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428919.671421663] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m334, Segment: , End: 1797428919.6711419
+[INFO] [1797428919.671756001] [robot20.fragment_exec_node]: Execution of fragment fm334-77 completed!
+[INFO] [1797428934.693234400] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm335-77', 'mission': 'm335', 'state': 'assigned', 'wait': ['pack(o1-335,o2-335,o3-335,o4-335,o5-335,o6-335,o7-335,o8-335,o9-335,o10-335,o11-335,o12-335,o13-335,o14-335,o15-335,o16-335,o17-335,o18-335,o19-335,o20-335,o21-335,o22-335,o23-335,o24-335,o25-335)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p335)', 'params': {'x': 8, 'y': 8, 'weight': 160}}, {'name': 'move_to', 'label': 'move_to(p335,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p335)', 'params': {'x': 10, 'y': 10, 'weight': 160}}], 'arrive_timestamp': 1797427340, 'priority': 1, 'segment': ''}}
+[INFO] [1797428934.693964493] [robot20.fragment_exec_node]: Starting execution of fragment fm335-77...
+[INFO] [1797428934.694949861] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm335-77: ['pack(o1-335,o2-335,o3-335,o4-335,o5-335,o6-335,o7-335,o8-335,o9-335,o10-335,o11-335,o12-335,o13-335,o14-335,o15-335,o16-335,o17-335,o18-335,o19-335,o20-335,o21-335,o22-335,o23-335,o24-335,o25-335)']
+[INFO] [1797428936.696666933] [robot20.fragment_exec_node]: Executing task load_pack(p335). Params: {'x': 8, 'y': 8, 'weight': 160}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428936.696952783] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m335, Segment: , Start: 1797428936.696756
+[INFO] [1797428936.697168573] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797428936.981958336] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428936.983121092] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m335, Segment: , End: 1797428936.982166
+[INFO] [1797428936.983364141] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m335, Segment: , Start: 1797428936.9831712
+[INFO] [1797428936.983544890] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428937.234377806] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428937.234903240] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m335, Segment: , End: 1797428937.2345285
+[INFO] [1797428937.235225187] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m335, Segment: , Start: 1797428937.234929
+[INFO] [1797428937.235535440] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797428937.736585161] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797428937.737238308] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m335, Segment: , End: 1797428937.736698
+[INFO] [1797428937.737596505] [robot20.fragment_exec_node]: Executing task move_to(p335,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797428937.737784371] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m335, Segment: , Start: 1797428937.737609
+[INFO] [1797428937.737983444] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797428938.022327488] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797428938.023199148] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m335, Segment: , End: 1797428938.022522
+[INFO] [1797428938.023546307] [robot20.fragment_exec_node]: Executing task unload_pack(p335). Params: {'x': 10, 'y': 10, 'weight': 160}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797428938.023747001] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m335, Segment: , Start: 1797428938.0235624
+[INFO] [1797428938.023942515] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797428938.275678293] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797428938.276057545] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m335, Segment: , End: 1797428938.275838
+[INFO] [1797428938.276245949] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m335, Segment: , Start: 1797428938.276079
+[INFO] [1797428938.276428261] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797428938.677047944] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797428938.677455616] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m335, Segment: , End: 1797428938.6771383
+[INFO] [1797428938.678009049] [robot20.fragment_exec_node]: Execution of fragment fm335-77 completed!
+[INFO] [1797429053.644751364] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm341-77', 'mission': 'm341', 'state': 'assigned', 'wait': ['pack(o1-341,o2-341,o3-341,o4-341,o5-341,o6-341,o7-341,o8-341,o9-341,o10-341,o11-341,o12-341,o13-341,o14-341,o15-341,o16-341,o17-341,o18-341,o19-341,o20-341,o21-341,o22-341,o23-341,o24-341,o25-341)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p341)', 'params': {'x': 8, 'y': 8, 'weight': 165}}, {'name': 'move_to', 'label': 'move_to(p341,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p341)', 'params': {'x': 10, 'y': 10, 'weight': 165}}], 'arrive_timestamp': 1797427351, 'priority': 1, 'segment': ''}}
+[INFO] [1797429053.645093039] [robot20.fragment_exec_node]: Starting execution of fragment fm341-77...
+[INFO] [1797429053.646008196] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm341-77: ['pack(o1-341,o2-341,o3-341,o4-341,o5-341,o6-341,o7-341,o8-341,o9-341,o10-341,o11-341,o12-341,o13-341,o14-341,o15-341,o16-341,o17-341,o18-341,o19-341,o20-341,o21-341,o22-341,o23-341,o24-341,o25-341)']
+[INFO] [1797429055.649151585] [robot20.fragment_exec_node]: Executing task load_pack(p341). Params: {'x': 8, 'y': 8, 'weight': 165}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797429055.649599041] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m341, Segment: , Start: 1797429055.6492505
+[INFO] [1797429055.649978859] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797429055.934609600] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797429055.935294319] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m341, Segment: , End: 1797429055.9347804
+[INFO] [1797429055.935478776] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m341, Segment: , Start: 1797429055.93531
+[INFO] [1797429055.935656913] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797429056.186293293] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797429056.186632666] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m341, Segment: , End: 1797429056.1864083
+[INFO] [1797429056.186825486] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m341, Segment: , Start: 1797429056.1866462
+[INFO] [1797429056.187024767] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797429056.687624233] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797429056.687941737] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m341, Segment: , End: 1797429056.687713
+[INFO] [1797429056.688271647] [robot20.fragment_exec_node]: Executing task move_to(p341,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797429056.688459006] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m341, Segment: , Start: 1797429056.688285
+[INFO] [1797429056.688654990] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797429056.972682885] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797429056.973203150] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m341, Segment: , End: 1797429056.972836
+[INFO] [1797429056.973573735] [robot20.fragment_exec_node]: Executing task unload_pack(p341). Params: {'x': 10, 'y': 10, 'weight': 165}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797429056.973775752] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m341, Segment: , Start: 1797429056.9735906
+[INFO] [1797429056.973971582] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797429057.225744833] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797429057.226987776] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m341, Segment: , End: 1797429057.2259085
+[INFO] [1797429057.227299977] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m341, Segment: , Start: 1797429057.2270122
+[INFO] [1797429057.227492506] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797429057.629116279] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797429057.629471590] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m341, Segment: , End: 1797429057.6292202
+[INFO] [1797429057.629875860] [robot20.fragment_exec_node]: Execution of fragment fm341-77 completed!
+[INFO] [1797429156.646048305] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm347-77', 'mission': 'm347', 'state': 'assigned', 'wait': ['pack(o1-347,o2-347,o3-347,o4-347,o5-347,o6-347,o7-347,o8-347,o9-347,o10-347,o11-347,o12-347,o13-347,o14-347,o15-347,o16-347,o17-347,o18-347,o19-347,o20-347,o21-347,o22-347,o23-347,o24-347,o25-347)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p347)', 'params': {'x': 8, 'y': 8, 'weight': 137}}, {'name': 'move_to', 'label': 'move_to(p347,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p347)', 'params': {'x': 10, 'y': 10, 'weight': 137}}], 'arrive_timestamp': 1797427361, 'priority': 1, 'segment': ''}}
+[INFO] [1797429156.650873392] [robot20.fragment_exec_node]: Starting execution of fragment fm347-77...
+[INFO] [1797429156.651985700] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm347-77: ['pack(o1-347,o2-347,o3-347,o4-347,o5-347,o6-347,o7-347,o8-347,o9-347,o10-347,o11-347,o12-347,o13-347,o14-347,o15-347,o16-347,o17-347,o18-347,o19-347,o20-347,o21-347,o22-347,o23-347,o24-347,o25-347)']
+[INFO] [1797429158.653870890] [robot20.fragment_exec_node]: Executing task load_pack(p347). Params: {'x': 8, 'y': 8, 'weight': 137}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797429158.654193582] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m347, Segment: , Start: 1797429158.6539497
+[INFO] [1797429158.654428796] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797429158.938833634] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797429158.939275535] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m347, Segment: , End: 1797429158.9389946
+[INFO] [1797429158.939450753] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m347, Segment: , Start: 1797429158.9392881
+[INFO] [1797429158.939620847] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797429159.190237124] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797429159.190577107] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m347, Segment: , End: 1797429159.1903315
+[INFO] [1797429159.190831795] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m347, Segment: , Start: 1797429159.1906052
+[INFO] [1797429159.191122342] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797429159.692087641] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797429159.692432051] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m347, Segment: , End: 1797429159.6921675
+[INFO] [1797429159.692807621] [robot20.fragment_exec_node]: Executing task move_to(p347,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797429159.693122527] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m347, Segment: , Start: 1797429159.6928236
+[INFO] [1797429159.693395573] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797429159.977749710] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797429159.978132089] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m347, Segment: , End: 1797429159.977902
+[INFO] [1797429159.978476245] [robot20.fragment_exec_node]: Executing task unload_pack(p347). Params: {'x': 10, 'y': 10, 'weight': 137}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797429159.978716477] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m347, Segment: , Start: 1797429159.9785185
+[INFO] [1797429159.978990118] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797429160.230030641] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797429160.230335304] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m347, Segment: , End: 1797429160.2301345
+[INFO] [1797429160.230514402] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m347, Segment: , Start: 1797429160.2303483
+[INFO] [1797429160.230691813] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797429160.631770583] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797429160.632464097] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m347, Segment: , End: 1797429160.6318882
+[INFO] [1797429160.633554761] [robot20.fragment_exec_node]: Execution of fragment fm347-77 completed!
+[INFO] [1797429198.645331417] [robot20.fragment_exec_node]: Received fragment assignment: {'robot': 'robot20', 'fragment': {'id': 'fm349-77', 'mission': 'm349', 'state': 'assigned', 'wait': ['pack(o1-349,o2-349,o3-349,o4-349,o5-349,o6-349,o7-349,o8-349,o9-349,o10-349,o11-349,o12-349,o13-349,o14-349,o15-349,o16-349,o17-349,o18-349,o19-349,o20-349,o21-349,o22-349,o23-349,o24-349,o25-349)'], 'tasks': [{'name': 'load_pack', 'label': 'load_pack(p349)', 'params': {'x': 8, 'y': 8, 'weight': 158}}, {'name': 'move_to', 'label': 'move_to(p349,deliver_area)', 'params': {'x': 10, 'y': 10}}, {'name': 'unload_pack', 'label': 'unload_pack(p349)', 'params': {'x': 10, 'y': 10, 'weight': 158}}], 'arrive_timestamp': 1797427365, 'priority': 1, 'segment': ''}}
+[INFO] [1797429198.645672156] [robot20.fragment_exec_node]: Starting execution of fragment fm349-77...
+[INFO] [1797429198.646502577] [robot20.fragment_exec_node]: Waiting for coordination messages before executing fragment fm349-77: ['pack(o1-349,o2-349,o3-349,o4-349,o5-349,o6-349,o7-349,o8-349,o9-349,o10-349,o11-349,o12-349,o13-349,o14-349,o15-349,o16-349,o17-349,o18-349,o19-349,o20-349,o21-349,o22-349,o23-349,o24-349,o25-349)']
+[INFO] [1797429200.650843337] [robot20.fragment_exec_node]: Executing task load_pack(p349). Params: {'x': 8, 'y': 8, 'weight': 158}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797429200.651257662] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m349, Segment: , Start: 1797429200.6509254
+[INFO] [1797429200.651546760] [robot20.fragment_exec_node]: Simulating navigate skill from position (10, 10) to (8, 8) (0.28284271247461906 seconds)...
+[INFO] [1797429200.935595528] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797429200.936176696] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: move_to, Robot: robot20, Mission: m349, Segment: , End: 1797429200.9357104
+[INFO] [1797429200.936587470] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m349, Segment: , Start: 1797429200.9361997
+[INFO] [1797429200.936831063] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797429201.188039693] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797429201.188653498] [robot20.fragment_exec_node]: EventType: Control (Task: load_pack), Activity: localize, Robot: robot20, Mission: m349, Segment: , End: 1797429201.1881669
+[INFO] [1797429201.188909105] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m349, Segment: , Start: 1797429201.1886756
+[INFO] [1797429201.189092156] [robot20.fragment_exec_node]: Simulating load_pack skill...
+[INFO] [1797429201.689585813] [robot20.fragment_exec_node]: LoadPack completed!
+[INFO] [1797429201.689882338] [robot20.fragment_exec_node]: EventType: Task, Activity: load_pack, Robot: robot20, Mission: m349, Segment: , End: 1797429201.6896827
+[INFO] [1797429201.690212126] [robot20.fragment_exec_node]: Executing task move_to(p349,deliver_area). Params: {'x': 10, 'y': 10}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797429201.690398857] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m349, Segment: , Start: 1797429201.6902251
+[INFO] [1797429201.690596515] [robot20.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (10, 10) (0.28284271247461906 seconds)...
+[INFO] [1797429201.975034043] [robot20.fragment_exec_node]: Navigation completed!
+[INFO] [1797429201.975498988] [robot20.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot20, Mission: m349, Segment: , End: 1797429201.975206
+[INFO] [1797429201.975828385] [robot20.fragment_exec_node]: Executing task unload_pack(p349). Params: {'x': 10, 'y': 10, 'weight': 158}, Virtual state: {'position': {'x': 10, 'y': 10, 'z': 0.0}, 'docked': False}
+[INFO] [1797429201.976020605] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m349, Segment: , Start: 1797429201.9758432
+[INFO] [1797429201.976215039] [robot20.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797429202.227124124] [robot20.fragment_exec_node]: Localize completed!
+[INFO] [1797429202.227574369] [robot20.fragment_exec_node]: EventType: Control (Task: unload_pack), Activity: localize, Robot: robot20, Mission: m349, Segment: , End: 1797429202.2272267
+[INFO] [1797429202.227886949] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m349, Segment: , Start: 1797429202.22759
+[INFO] [1797429202.228206129] [robot20.fragment_exec_node]: Simulating unload_pack skill...
+[INFO] [1797429202.629555214] [robot20.fragment_exec_node]: UnloadPack completed!
+[INFO] [1797429202.629846571] [robot20.fragment_exec_node]: EventType: Task, Activity: unload_pack, Robot: robot20, Mission: m349, Segment: , End: 1797429202.6296446
+[INFO] [1797429202.630204436] [robot20.fragment_exec_node]: Execution of fragment fm349-77 completed!
+Traceback (most recent call last):
+  File "/root/ros2_ws/install/multi3_executor/lib/multi3_executor/executor", line 33, in <module>
+    sys.exit(load_entry_point('multi3-executor==0.0.0', 'console_scripts', 'executor')())
+  File "/root/ros2_ws/install/multi3_executor/lib/python3.10/site-packages/multi3_executor/nodes/executor.py", line 326, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
