@@ -106,14 +106,18 @@ class ExecutorNode(Node):
         self.coordination_messages_subscription = self.create_subscription(String, '/coordination_messages_batch_updater', self.receive_coordination_messages_callback, 10, callback_group=self.callback_group)
         self.fragment_assignment_subscription = self.create_subscription(String, '/fragment_assignment', self.fragment_assignment_callback, 10, callback_group=self.callback_group)
 
-        self.heartbeat_timer = self.create_timer(self.heartbeat_period, self.send_heartbeat)
         self.busy = False
         self.current_fragment = None # {id: 'id', 'mission': 'mission_name','state': 'waiting/executable/assigned/completed', 'wait': [task1, ..., taskn], 'tasks': [task1, ..., taskn], 'arrive_timestamp': 1231231, 'priority': 1, 'segment_id': 'segment_id'}
         self.received_coordination_messages = set()
 
-        self.subscribe_robot()
+        # Wait for DDS discovery before sending the one-time registration.
+        self.registration_timer = self.create_timer(0.2, self.subscribe_robot)
+        self.get_logger().info("Waiting for a subscriber on /coordination/new_robot")
 
     def subscribe_robot(self):
+        if self.robot_subscription_publisher.get_subscription_count() == 0:
+            return
+
         robot_info = {
             "name": self.robot_name,
             "operational_state": "idle",
@@ -121,6 +125,8 @@ class ExecutorNode(Node):
             "state": self.virtual_state
         }
         self.robot_subscription_publisher.publish(String(data=json.dumps(robot_info)))
+        self.registration_timer.cancel()
+        self.heartbeat_timer = self.create_timer(self.heartbeat_period, self.send_heartbeat)
         self.get_logger().info(f"Published robot registration: {robot_info}")
 
     def update_robot_state(self):

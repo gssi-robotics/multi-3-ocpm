@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
 import argparse
+import json
 import os
 import re
-import shutil
 import subprocess
 import time
 import signal
@@ -15,6 +15,7 @@ from typing import List, Tuple
 
 import rclpy
 from std_msgs.msg import String
+from std_srvs.srv import Trigger
 
 from poll_fragment_pool import all_completed, create_fragment_pool_client, get_fragment_pool
 
@@ -85,22 +86,6 @@ def shutdown_all_ros_processes():
     time.sleep(1.0)
 
 
-def clear_test_log_dir(test_dir: Path):
-    if not test_dir.exists():
-        return
-    try:
-        shutil.rmtree(test_dir)
-    except Exception:
-        for child in test_dir.iterdir():
-            try:
-                if child.is_dir():
-                    shutil.rmtree(child)
-                else:
-                    child.unlink()
-            except Exception:
-                pass
-
-
 def publish_mission_text(publisher, mission_text: str) -> None:
     msg = String()
     msg.data = mission_text
@@ -109,21 +94,22 @@ def publish_mission_text(publisher, mission_text: str) -> None:
     time.sleep(0.3)
 
 
-def call_inventory_check(node) -> str:
-    from std_srvs.srv import Trigger
-    client = node.create_client(Trigger, '/info/inventory_check')
-    if not client.wait_for_service(timeout_sec=5.0):
-        return ''
-    req = Trigger.Request()
-    future = client.call_async(req)
-    rclpy.spin_until_future_complete(node, future, timeout_sec=5.0)
-    if future.done() and future.result() is not None:
-        return str(future.result().message).strip()
-    return ''
+def wait_for_robot_registration(node, client, name, proc, timeout=5.0):
+    deadline = time.monotonic() + timeout
+    while proc.poll() is None and (remaining := deadline - time.monotonic()) > 0:
+        future = client.call_async(Trigger.Request())
+        rclpy.spin_until_future_complete(node, future, timeout_sec=remaining)
+        if not future.done():
+            client.remove_pending_request(future)
+            return False
+        response = future.result()
+        if response is not None and response.success and name in json.loads(response.message):
+            return proc.poll() is None
+        time.sleep(min(0.2, max(0.0, deadline - time.monotonic())))
+    return False
 
 
 def call_start_service(node) -> bool:
-    from std_srvs.srv import Trigger
     client = node.create_client(Trigger, '/control/execution_start')
     if not client.wait_for_service(timeout_sec=5.0):
         return False
@@ -193,7 +179,7 @@ def run_test(
     test_name: str,
     skill_time_scale: float = 1.0,
 ) -> int:
-    max_attempts = 10
+    max_robot_attempts = 10
     # Keep the ROS parameter a YAML float, including for very small factors.
     skill_time_param = format(Decimal(str(skill_time_scale)), 'f')
     # total_robots = sum(count for count, _ in robot_specs)
@@ -206,246 +192,229 @@ def run_test(
 
     # test_name = f'r{total_robots}_{strategy}'
 
-    for attempt in range(1, max_attempts + 1):
-        test_dir = log_root / test_name
-        test_dir.mkdir(parents=True, exist_ok=True)
+    test_dir = log_root / test_name
+    test_dir.mkdir(parents=True, exist_ok=True)
 
-        coord_proc = None
-        exec_procs = []
-        node = None
-        result_code = 0
-        restart_test = False
+    coord_proc = None
+    exec_procs = []
+    node = None
+    result_code = 0
 
-        try:
-            # Start coordinator with assignment_strategy param.
-            coord_log = test_dir / 'coordinator.log'
-            coord_extra = f'--ros-args -p assignment_strategy:={strategy}'
-            coord_cmd = build_run_cmd(
-                ros_setup, ws_setup, 'multi3_coordinator', 'coordinator', coord_extra
-            )
-            coord_proc = start_process(coord_cmd, coord_log)
-            time.sleep(3)
+    try:
+        # Start coordinator with assignment_strategy param.
+        coord_log = test_dir / 'coordinator.log'
+        coord_extra = f'--ros-args -p assignment_strategy:={strategy}'
+        coord_cmd = build_run_cmd(
+            ros_setup, ws_setup, 'multi3_coordinator', 'coordinator', coord_extra
+        )
+        coord_proc = start_process(coord_cmd, coord_log)
+        rclpy.init()
+        node = rclpy.create_node('test_suite_client')
+        inventory_client = node.create_client(Trigger, '/info/robot_inventory')
 
-            # Start executors. robotN is global/incremental across all robot specs.
-            robot_index = 1
-            for count, capabilities in robot_specs:
-                capabilities_param = format_capabilities_param(capabilities)
-                for _ in range(count):
-                    name = f'robot{robot_index}'
-                    exec_log = test_dir / f'executor_{name}.log'
-                    extra = (
-                        f'--ros-args '
-                        f'-p robot_name:={name} '
-                        f'-p skill_time_scale:={skill_time_param} '
-                        f'-p capabilities:=\"{capabilities_param}\"'
-                    )
-                    cmd = build_run_cmd(
-                        ros_setup, ws_setup, 'multi3_executor', 'executor', extra
-                    )
-                    p = start_process(cmd, exec_log)
-                    exec_procs.append(p)
-                    print(f'Started {name} with capabilities={capabilities}')
-                    robot_index += 1
-                    time.sleep(2)
+        if not inventory_client.wait_for_service(timeout_sec=10.0):
+            print('Coordinator inventory service unavailable')
+            result_code = 6
 
-            # rclpy client used to publish missions, trigger start, and poll status.
-            rclpy.init()
-            node = rclpy.create_node('test_suite_client')
-            mission_publisher = node.create_publisher(String, '/coordination/new_missions', 10)
-            fragment_pool_client = create_fragment_pool_client(node)
-
-            def publish_one_mission(mission_name: str) -> bool:
-                nonlocal result_code, restart_test
-
-                fname = mission_file_path(mission_dir, mission_name)
-                if not fname.exists():
-                    print('Mission file missing:', fname)
-                    result_code = 4
-                    return False
-
-                text = fname.read_text(encoding='utf-8')
-                publish_mission_text(mission_publisher, text)
-                print('Published mission', fname.name)
-                time.sleep(1)
-                return True
-
-            # 1) Publish all init missions BEFORE signaling execution_start.
-            for batch in init_batches:
-                for mission_name in batch:
-                    if not publish_one_mission(mission_name):
+        robot_index = 1
+        for count, capabilities in robot_specs:
+            if result_code != 0:
+                break
+            capabilities_param = format_capabilities_param(capabilities)
+            for _ in range(count):
+                name = f'robot{robot_index}'
+                extra = (
+                    f'--ros-args '
+                    f'-p robot_name:={name} '
+                    f'-p skill_time_scale:={skill_time_param} '
+                    f'-p capabilities:="{capabilities_param}"'
+                )
+                cmd = build_run_cmd(
+                    ros_setup, ws_setup, 'multi3_executor', 'executor', extra
+                )
+                for attempt in range(1, max_robot_attempts + 1):
+                    log_suffix = '' if attempt == 1 else f'.attempt-{attempt}'
+                    exec_log = test_dir / f'executor_{name}{log_suffix}.log'
+                    proc = start_process(cmd, exec_log)
+                    exec_procs.append(proc)
+                    if wait_for_robot_registration(node, inventory_client, name, proc):
+                        print(f'Registered {name} with capabilities={capabilities}')
                         break
-                if result_code != 0 or restart_test:
+                    print(f'{name} registration unconfirmed ({attempt}/{max_robot_attempts})')
+                    terminate_process_tree(proc)
+                    exec_procs.pop()
+                else:
+                    print(f'Could not register {name}; aborting before publishing missions')
+                    result_code = 6
+                    break
+                robot_index += 1
+
+        mission_publisher = node.create_publisher(String, '/coordination/new_missions', 10)
+        fragment_pool_client = create_fragment_pool_client(node)
+
+        def publish_one_mission(mission_name: str) -> bool:
+            nonlocal result_code
+
+            fname = mission_file_path(mission_dir, mission_name)
+            if not fname.exists():
+                print('Mission file missing:', fname)
+                result_code = 4
+                return False
+
+            text = fname.read_text(encoding='utf-8')
+            publish_mission_text(mission_publisher, text)
+            print('Published mission', fname.name)
+            time.sleep(1)
+            return True
+
+        # 1) Publish all init missions BEFORE signaling execution_start.
+        for batch in init_batches:
+            if result_code != 0:
+                break
+            for mission_name in batch:
+                if not publish_one_mission(mission_name):
                     break
 
+        if result_code == 0:
             time.sleep(6)
-            inventory_status = call_inventory_check(node)
-            print(
-                'Inventory check after publishing',
-                '->',
-                inventory_status,
-            )
-            if inventory_status.lower() == 'misaligned':
-                print(
-                    f'Inventory misaligned during attempt {attempt}; '
-                    'restarting test from scratch.'
-                )
-                restart_test = True
+            # 2) Signal start only after every init mission was published.
+            started = call_start_service(node)
+            print('Start service result:', started)
+            if not started:
+                result_code = 5
+            else:
+                start_time = time.monotonic()
+                next_batch = 0
 
-            if result_code == 0 and not restart_test:
-                # 2) Signal start only after every init mission was published.
-                started = call_start_service(node)
-                print('Start service result:', started)
-                if not started:
-                    result_code = 5
-                else:
-                    start_time = time.monotonic()
-                    next_batch = 0
+                # 3) Send positive-delay arrivals relative to start_time.
+                # 4) Accept completion only after every scheduled batch was sent.
+                while True:
+                    elapsed = time.monotonic() - start_time
 
-                    # 3) Send positive-delay arrivals relative to start_time.
-                    # 4) Accept completion only after every scheduled batch was sent.
-                    while True:
+                    # Publish every batch that is due. Recompute elapsed after each
+                    # batch so closely spaced arrivals are not unnecessarily delayed.
+                    while next_batch < len(timed_batches):
+                        delay, batch = timed_batches[next_batch]
                         elapsed = time.monotonic() - start_time
-
-                        # Publish every batch that is due. Recompute elapsed after each
-                        # batch so closely spaced arrivals are not unnecessarily delayed.
-                        while next_batch < len(timed_batches):
-                            delay, batch = timed_batches[next_batch]
-                            elapsed = time.monotonic() - start_time
-                            if elapsed < delay:
-                                break
-
-                            print(
-                                f'[arrival] t={elapsed:.1f}s: publishing batch '
-                                f'scheduled at {delay}s: {batch}'
-                            )
-                            batch_ok = True
-                            for mission_name in batch:
-                                if not publish_one_mission(mission_name):
-                                    batch_ok = False
-                                    break
-
-                            if not batch_ok:
-                                break
-
-                            next_batch += 1
-
-                        if result_code != 0 or restart_test:
+                        if elapsed < delay:
                             break
 
-                        all_missions_sent = next_batch == len(timed_batches)
-
-                        # Keep polling responsive enough to honor scheduled arrivals.
-                        pool = get_fragment_pool(
-                            node, timeout=min(5, timeout), client=fragment_pool_client
+                        print(
+                            f'[arrival] t={elapsed:.1f}s: publishing batch '
+                            f'scheduled at {delay}s: {batch}'
                         )
-                        if pool is not None:
-                            completed, assigned_or_running, remaining = summarize_fragment_pool(pool)
-                            print(
-                                f'[poll] [test {test_number} of {test_total}] '
-                                f'completed={completed}, '
-                                f'assigned/running={assigned_or_running}, '
-                                f'remaining={remaining}, '
-                                f'total={completed + assigned_or_running + remaining}, '
-                                f'all_missions_sent={all_missions_sent}'
-                            )
-
-                            if all_missions_sent and all_completed(pool):
-                                print('All missions sent and all fragments completed for', test_name)
-                                result_code = 0
+                        batch_ok = True
+                        for mission_name in batch:
+                            if not publish_one_mission(mission_name):
+                                batch_ok = False
                                 break
 
-                            if not all_missions_sent and all_completed(pool):
-                                next_delay = timed_batches[next_batch][0]
-                                print(
-                                    'Current fragments are complete, but future missions '
-                                    f'are still pending (next arrival at {next_delay}s).'
-                                )
-
-                        elapsed = time.monotonic() - start_time
-                        if elapsed > timeout:
-                            print(
-                                'Timeout waiting for fragments for',
-                                test_name,
-                                f'(all_missions_sent={all_missions_sent})',
-                            )
-                            result_code = 3
+                        if not batch_ok:
                             break
 
-                        # Sleep at most 2 seconds, but wake up near the next arrival.
-                        sleep_for = 2.0
-                        if next_batch < len(timed_batches):
+                        next_batch += 1
+
+                    if result_code != 0:
+                        break
+
+                    all_missions_sent = next_batch == len(timed_batches)
+
+                    # Keep polling responsive enough to honor scheduled arrivals.
+                    pool = get_fragment_pool(
+                        node, timeout=min(5, timeout), client=fragment_pool_client
+                    )
+                    if pool is not None:
+                        completed, assigned_or_running, remaining = summarize_fragment_pool(pool)
+                        print(
+                            f'[poll] [test {test_number} of {test_total}] '
+                            f'completed={completed}, '
+                            f'assigned/running={assigned_or_running}, '
+                            f'remaining={remaining}, '
+                            f'total={completed + assigned_or_running + remaining}, '
+                            f'all_missions_sent={all_missions_sent}'
+                        )
+
+                        if all_missions_sent and all_completed(pool):
+                            print('All missions sent and all fragments completed for', test_name)
+                            result_code = 0
+                            break
+
+                        if not all_missions_sent and all_completed(pool):
                             next_delay = timed_batches[next_batch][0]
-                            until_next = next_delay - elapsed
-                            if until_next > 0:
-                                sleep_for = min(sleep_for, until_next)
-                        time.sleep(max(0.05, sleep_for))
+                            print(
+                                'Current fragments are complete, but future missions '
+                                f'are still pending (next arrival at {next_delay}s).'
+                            )
 
-        finally:
-            if node is not None:
-                try:
-                    node.destroy_node()
-                except Exception:
-                    pass
+                    elapsed = time.monotonic() - start_time
+                    if elapsed > timeout:
+                        print(
+                            'Timeout waiting for fragments for',
+                            test_name,
+                            f'(all_missions_sent={all_missions_sent})',
+                        )
+                        result_code = 3
+                        break
 
+                    # Sleep at most 2 seconds, but wake up near the next arrival.
+                    sleep_for = 2.0
+                    if next_batch < len(timed_batches):
+                        next_delay = timed_batches[next_batch][0]
+                        until_next = next_delay - elapsed
+                        if until_next > 0:
+                            sleep_for = min(sleep_for, until_next)
+                    time.sleep(max(0.05, sleep_for))
+
+    finally:
+        if node is not None:
             try:
-                if rclpy.ok():
-                    rclpy.shutdown()
+                node.destroy_node()
             except Exception:
                 pass
 
-            # Teardown every process launched by this attempt.
-            for p in exec_procs:
-                terminate_process_tree(p)
-            if coord_proc is not None:
-                terminate_process_tree(coord_proc)
+        try:
+            if rclpy.ok():
+                rclpy.shutdown()
+        except Exception:
+            pass
 
-            # Preserve the old broad fallback cleanup as an additional safeguard.
-            shutdown_all_ros_processes()
+        # Teardown every process launched by this attempt.
+        for p in exec_procs:
+            terminate_process_tree(p)
+        if coord_proc is not None:
+            terminate_process_tree(coord_proc)
 
-        time.sleep(2.0)
+        # Preserve the old broad fallback cleanup as an additional safeguard.
+        shutdown_all_ros_processes()
 
-        if restart_test:
-            print(f'Restarting failed test attempt {attempt}/{max_attempts}.')
-            clear_test_log_dir(test_dir)
-            if attempt < max_attempts:
-                continue
+    time.sleep(2.0)
 
-            skipped_file = log_root / 'max_attempts_exceeded.txt'
-            skipped_file.parent.mkdir(parents=True, exist_ok=True)
-            with skipped_file.open('a', encoding='utf-8') as f:
-                f.write(
-                    f'{test_name} | robots={robot_specs}, '
-                    f'mission_arrivals={mission_arrivals}, strategy={strategy}\n'
-                )
-            return 6
+    if result_code != 0:
+        error_file = log_root / 'failed_runs.txt'
+        error_file.parent.mkdir(parents=True, exist_ok=True)
+        with error_file.open('a', encoding='utf-8') as f:
+            f.write(
+                f'{test_name} | robots={robot_specs}, '
+                f'mission_arrivals={mission_arrivals}, strategy={strategy} | '
+                f'code={result_code}\n'
+            )
 
-        if result_code != 0:
-            error_file = log_root / 'failed_runs.txt'
-            error_file.parent.mkdir(parents=True, exist_ok=True)
-            with error_file.open('a', encoding='utf-8') as f:
-                f.write(
-                    f'{test_name} | robots={robot_specs}, '
-                    f'mission_arrivals={mission_arrivals}, strategy={strategy} | '
-                    f'code={result_code}\n'
-                )
+    # Keep the per-process logs and the combined log.
+    combined_name = f'{test_name}.log'
+    combined_path = log_root / combined_name
+    combine_logs(
+        combined_path,
+        test_dir,
+        (
+            f'spec: robots={robot_specs}, '
+            f'mission_arrivals={mission_arrivals}, strategy={strategy}, '
+            f'skill_time_scale={skill_time_scale}'
+        ),
+    )
+    print('Saved combined log to', combined_path)
 
-        # Keep the per-process logs and the combined log.
-        combined_name = f'{test_name}.log'
-        combined_path = log_root / combined_name
-        combine_logs(
-            combined_path,
-            test_dir,
-            (
-                f'spec: robots={robot_specs}, '
-                f'mission_arrivals={mission_arrivals}, strategy={strategy}, '
-                f'skill_time_scale={skill_time_scale}'
-            ),
-        )
-        print('Saved combined log to', combined_path)
+    return result_code
 
-        return result_code
-
-    return 6
 
 def parse_structured_spec(spec_path: Path):
     text = spec_path.read_text(encoding='utf-8')
