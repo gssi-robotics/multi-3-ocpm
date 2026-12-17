@@ -1,0 +1,345 @@
+[INFO] [1797467866.835338110] [robot5.fragment_exec_node]: Setting up skill: UndockSkill
+[INFO] [1797467866.835742736] [robot5.fragment_exec_node]: Setting up skill: PickSkill
+[INFO] [1797467866.835988204] [robot5.fragment_exec_node]: Setting up skill: NavigateSkill
+[INFO] [1797467866.836223949] [robot5.fragment_exec_node]: Setting up skill: PlaceSkill
+[INFO] [1797467866.836453567] [robot5.fragment_exec_node]: Setting up skill: LocalizeSkill
+[INFO] [1797467866.839212768] [robot5.fragment_exec_node]: Waiting for a subscriber on /coordination/new_robot
+[INFO] [1797467867.041375612] [robot5.fragment_exec_node]: Published robot registration: {'name': 'robot5', 'operational_state': 'idle', 'capabilities': ['pick', 'move_to', 'place', 'undock', 'localize'], 'state': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}}
+[INFO] [1797467909.795740405] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm2-1', 'mission': 'm2', 'state': 'assigned', 'wait': [], 'tasks': [{'name': 'pick', 'label': 'pick(o1-2,shelf)', 'params': {'x': 3, 'y': 6, 'weight': 9}}, {'name': 'move_to', 'label': 'move_to(o1-2,scan_area)', 'params': {'x': 5, 'y': 5}}, {'name': 'place', 'label': 'place(o1-2,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 9}}], 'arrive_timestamp': 1797467887, 'priority': 1, 'segment': 's1'}}
+[INFO] [1797467909.796239635] [robot5.fragment_exec_node]: Starting execution of fragment fm2-1...
+[INFO] [1797467909.796793031] [robot5.fragment_exec_node]: Executing task pick(o1-2,shelf). Params: {'x': 3, 'y': 6, 'weight': 9}, Virtual state: {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}
+[INFO] [1797467909.797186823] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: undock, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467909.7968187
+[INFO] [1797467909.797568747] [robot5.fragment_exec_node]: Simulating undock skill...
+[INFO] [1797467909.999312413] [robot5.fragment_exec_node]: Undock completed!
+[INFO] [1797467909.999699917] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: undock, Robot: robot5, Mission: m2, Segment: s1, End: 1797467909.9994042
+[INFO] [1797467910.000123830] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467909.9997303
+[INFO] [1797467910.000519268] [robot5.fragment_exec_node]: Simulating navigate skill from position (0.0, 0.0) to (3, 6) (0.670820393249937 seconds)...
+[INFO] [1797467910.671906148] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467910.672330441] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m2, Segment: s1, End: 1797467910.6719928
+[INFO] [1797467910.672646688] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467910.6723483
+[INFO] [1797467910.672918871] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467910.923627825] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467910.924106222] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m2, Segment: s1, End: 1797467910.923723
+[INFO] [1797467910.924381675] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467910.9241247
+[INFO] [1797467910.924584483] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467911.376114030] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467911.376408816] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m2, Segment: s1, End: 1797467911.3762112
+[INFO] [1797467911.376735267] [robot5.fragment_exec_node]: Executing task move_to(o1-2,scan_area). Params: {'x': 5, 'y': 5}, Virtual state: {'position': {'x': 3, 'y': 6, 'z': 0.0}, 'docked': False}
+[INFO] [1797467911.376918826] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467911.3767493
+[INFO] [1797467911.377130215] [robot5.fragment_exec_node]: Simulating navigate skill from position (3, 6) to (5, 5) (0.28284271247461906 seconds)...
+[INFO] [1797467911.660589646] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467911.660959697] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m2, Segment: s1, End: 1797467911.6606688
+[INFO] [1797467911.661280565] [robot5.fragment_exec_node]: Executing task place(o1-2,scan_area). Params: {'x': 5, 'y': 5, 'weight': 9}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467911.661491423] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467911.6613061
+[INFO] [1797467911.661683436] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467911.913317245] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467911.913665875] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m2, Segment: s1, End: 1797467911.913441
+[INFO] [1797467911.913861818] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m2, Segment: s1, Start: 1797467911.913678
+[INFO] [1797467911.914069098] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467912.365549357] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467912.366152747] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m2, Segment: s1, End: 1797467912.3657
+[INFO] [1797467912.366504441] [robot5.fragment_exec_node]: Execution of fragment fm2-1 completed!
+[INFO] [1797467912.823006157] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm4-1', 'mission': 'm4', 'state': 'assigned', 'wait': [], 'tasks': [{'name': 'pick', 'label': 'pick(o1-4,shelf)', 'params': {'x': 8, 'y': 0, 'weight': 10}}, {'name': 'move_to', 'label': 'move_to(o1-4,scan_area)', 'params': {'x': 5, 'y': 5}}, {'name': 'place', 'label': 'place(o1-4,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 10}}], 'arrive_timestamp': 1797467890, 'priority': 1, 'segment': 's1'}}
+[INFO] [1797467912.823389327] [robot5.fragment_exec_node]: Starting execution of fragment fm4-1...
+[INFO] [1797467912.823731370] [robot5.fragment_exec_node]: Executing task pick(o1-4,shelf). Params: {'x': 8, 'y': 0, 'weight': 10}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467912.823942729] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m4, Segment: s1, Start: 1797467912.8237486
+[INFO] [1797467912.824161575] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 0) (0.5830951894845301 seconds)...
+[INFO] [1797467913.408178135] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467913.408516568] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m4, Segment: s1, End: 1797467913.4082685
+[INFO] [1797467913.408747650] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m4, Segment: s1, Start: 1797467913.4085402
+[INFO] [1797467913.408964704] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467913.659365913] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467913.659592625] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m4, Segment: s1, End: 1797467913.659408
+[INFO] [1797467913.659772805] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m4, Segment: s1, Start: 1797467913.6596014
+[INFO] [1797467913.659964319] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467914.160999888] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467914.161304071] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m4, Segment: s1, End: 1797467914.1610918
+[INFO] [1797467914.161635368] [robot5.fragment_exec_node]: Executing task move_to(o1-4,scan_area). Params: {'x': 5, 'y': 5}, Virtual state: {'position': {'x': 8, 'y': 0, 'z': 0.0}, 'docked': False}
+[INFO] [1797467914.161828178] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m4, Segment: s1, Start: 1797467914.1616583
+[INFO] [1797467914.162018092] [robot5.fragment_exec_node]: Simulating navigate skill from position (8, 0) to (5, 5) (0.4242640687119285 seconds)...
+[INFO] [1797467914.586739234] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467914.587021529] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m4, Segment: s1, End: 1797467914.5868104
+[INFO] [1797467914.587381393] [robot5.fragment_exec_node]: Executing task place(o1-4,scan_area). Params: {'x': 5, 'y': 5, 'weight': 10}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467914.587618670] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m4, Segment: s1, Start: 1797467914.587398
+[INFO] [1797467914.587838384] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467914.839086248] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467914.839450110] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m4, Segment: s1, End: 1797467914.839171
+[INFO] [1797467914.839701952] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m4, Segment: s1, Start: 1797467914.8394651
+[INFO] [1797467914.839964505] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467915.341508219] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467915.342007246] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m4, Segment: s1, End: 1797467915.3416767
+[INFO] [1797467915.342348931] [robot5.fragment_exec_node]: Execution of fragment fm4-1 completed!
+[INFO] [1797467915.788454002] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm1-3', 'mission': 'm1', 'state': 'assigned', 'wait': ['scan(o1-1)'], 'tasks': [{'name': 'pick', 'label': 'pick(o1-1,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 6}}, {'name': 'move_to', 'label': 'move_to(o1-1,pack_area)', 'params': {'x': 8, 'y': 8}}, {'name': 'place', 'label': 'place(o1-1,pack_area)', 'params': {'x': 8, 'y': 8, 'weight': 6}}], 'arrive_timestamp': 1797467885, 'priority': 1, 'segment': 's1'}}
+[INFO] [1797467915.788977996] [robot5.fragment_exec_node]: Starting execution of fragment fm1-3...
+[INFO] [1797467915.792400970] [robot5.fragment_exec_node]: Waiting for coordination messages before executing fragment fm1-3: ['scan(o1-1)']
+[INFO] [1797467917.794597527] [robot5.fragment_exec_node]: Executing task pick(o1-1,scan_area). Params: {'x': 5, 'y': 5, 'weight': 6}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467917.794995229] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m1, Segment: s1, Start: 1797467917.7946923
+[INFO] [1797467917.795290230] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467918.046900176] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467918.047745699] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m1, Segment: s1, End: 1797467918.0470567
+[INFO] [1797467918.048021656] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m1, Segment: s1, Start: 1797467918.0477593
+[INFO] [1797467918.048302001] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467918.350176576] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467918.350876102] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m1, Segment: s1, End: 1797467918.350336
+[INFO] [1797467918.351232080] [robot5.fragment_exec_node]: Executing task move_to(o1-1,pack_area). Params: {'x': 8, 'y': 8}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467918.351423209] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m1, Segment: s1, Start: 1797467918.351247
+[INFO] [1797467918.351608522] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 8) (0.4242640687119285 seconds)...
+[INFO] [1797467918.777574393] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467918.778058767] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m1, Segment: s1, End: 1797467918.7777243
+[INFO] [1797467918.778377405] [robot5.fragment_exec_node]: Executing task place(o1-1,pack_area). Params: {'x': 8, 'y': 8, 'weight': 6}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467918.778564585] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m1, Segment: s1, Start: 1797467918.7783911
+[INFO] [1797467918.778744686] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467919.029981783] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467919.030277953] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m1, Segment: s1, End: 1797467919.0300753
+[INFO] [1797467919.030455312] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m1, Segment: s1, Start: 1797467919.0302908
+[INFO] [1797467919.030627490] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467919.332160519] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467919.333147443] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m1, Segment: s1, End: 1797467919.332313
+[INFO] [1797467919.333485663] [robot5.fragment_exec_node]: Execution of fragment fm1-3 completed!
+[INFO] [1797467919.790060965] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm3-3', 'mission': 'm3', 'state': 'assigned', 'wait': ['scan(o1-3)'], 'tasks': [{'name': 'pick', 'label': 'pick(o1-3,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 2}}, {'name': 'move_to', 'label': 'move_to(o1-3,pack_area)', 'params': {'x': 8, 'y': 8}}, {'name': 'place', 'label': 'place(o1-3,pack_area)', 'params': {'x': 8, 'y': 8, 'weight': 2}}], 'arrive_timestamp': 1797467888, 'priority': 1, 'segment': 's1'}}
+[INFO] [1797467919.793219241] [robot5.fragment_exec_node]: Starting execution of fragment fm3-3...
+[INFO] [1797467919.793783233] [robot5.fragment_exec_node]: Executing task pick(o1-3,scan_area). Params: {'x': 5, 'y': 5, 'weight': 2}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467919.794174090] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m3, Segment: s1, Start: 1797467919.7938519
+[INFO] [1797467919.794454839] [robot5.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (5, 5) (0.4242640687119285 seconds)...
+[INFO] [1797467920.219478695] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467920.220084820] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m3, Segment: s1, End: 1797467920.2195773
+[INFO] [1797467920.221351612] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m3, Segment: s1, Start: 1797467920.2201002
+[INFO] [1797467920.221726622] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467920.472226147] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467920.472542187] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m3, Segment: s1, End: 1797467920.4722877
+[INFO] [1797467920.472779846] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m3, Segment: s1, Start: 1797467920.4725542
+[INFO] [1797467920.473035409] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467920.574857016] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467920.575843647] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m3, Segment: s1, End: 1797467920.5749936
+[INFO] [1797467920.576173538] [robot5.fragment_exec_node]: Executing task move_to(o1-3,pack_area). Params: {'x': 8, 'y': 8}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467920.576370863] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m3, Segment: s1, Start: 1797467920.5761876
+[INFO] [1797467920.576645186] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 8) (0.4242640687119285 seconds)...
+[INFO] [1797467921.001574043] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467921.001962610] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m3, Segment: s1, End: 1797467921.001669
+[INFO] [1797467921.002393268] [robot5.fragment_exec_node]: Executing task place(o1-3,pack_area). Params: {'x': 8, 'y': 8, 'weight': 2}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467921.002694356] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m3, Segment: s1, Start: 1797467921.0024135
+[INFO] [1797467921.003000564] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467921.254270902] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467921.254784264] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m3, Segment: s1, End: 1797467921.2543695
+[INFO] [1797467921.254966964] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m3, Segment: s1, Start: 1797467921.2547965
+[INFO] [1797467921.255153541] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467921.356216739] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467921.356532057] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m3, Segment: s1, End: 1797467921.356281
+[INFO] [1797467921.356890822] [robot5.fragment_exec_node]: Execution of fragment fm3-3 completed!
+[INFO] [1797467921.793631685] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm4-12', 'mission': 'm4', 'state': 'assigned', 'wait': ['scan(o4-4)'], 'tasks': [{'name': 'pick', 'label': 'pick(o4-4,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 9}}, {'name': 'move_to', 'label': 'move_to(o4-4,pack_area)', 'params': {'x': 8, 'y': 8}}, {'name': 'place', 'label': 'place(o4-4,pack_area)', 'params': {'x': 8, 'y': 8, 'weight': 9}}], 'arrive_timestamp': 1797467890, 'priority': 1, 'segment': 's4'}}
+[INFO] [1797467921.794044716] [robot5.fragment_exec_node]: Starting execution of fragment fm4-12...
+[INFO] [1797467921.794624932] [robot5.fragment_exec_node]: Executing task pick(o4-4,scan_area). Params: {'x': 5, 'y': 5, 'weight': 9}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467921.794921977] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m4, Segment: s4, Start: 1797467921.7946763
+[INFO] [1797467921.795188329] [robot5.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (5, 5) (0.4242640687119285 seconds)...
+[INFO] [1797467922.220955264] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467922.221452862] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m4, Segment: s4, End: 1797467922.2210972
+[INFO] [1797467922.221737470] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m4, Segment: s4, Start: 1797467922.221466
+[INFO] [1797467922.222018700] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467922.472741677] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467922.473091018] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m4, Segment: s4, End: 1797467922.4728274
+[INFO] [1797467922.473327572] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m4, Segment: s4, Start: 1797467922.4731061
+[INFO] [1797467922.473561705] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467922.924105060] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467922.924394544] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m4, Segment: s4, End: 1797467922.9241798
+[INFO] [1797467922.924731576] [robot5.fragment_exec_node]: Executing task move_to(o4-4,pack_area). Params: {'x': 8, 'y': 8}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467922.924931380] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m4, Segment: s4, Start: 1797467922.9247446
+[INFO] [1797467922.925149104] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 8) (0.4242640687119285 seconds)...
+[INFO] [1797467923.350849815] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467923.351193127] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m4, Segment: s4, End: 1797467923.35095
+[INFO] [1797467923.351519653] [robot5.fragment_exec_node]: Executing task place(o4-4,pack_area). Params: {'x': 8, 'y': 8, 'weight': 9}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467923.351745226] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m4, Segment: s4, Start: 1797467923.3515368
+[INFO] [1797467923.351966232] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467923.603309411] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467923.604136889] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m4, Segment: s4, End: 1797467923.6034784
+[INFO] [1797467923.605586906] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m4, Segment: s4, Start: 1797467923.6042943
+[INFO] [1797467923.606148299] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467924.057720919] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467924.058082148] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m4, Segment: s4, End: 1797467924.0578477
+[INFO] [1797467924.058430794] [robot5.fragment_exec_node]: Execution of fragment fm4-12 completed!
+[INFO] [1797467924.792784339] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm6-7', 'mission': 'm6', 'state': 'assigned', 'wait': [], 'tasks': [{'name': 'pick', 'label': 'pick(o3-6,shelf)', 'params': {'x': 2, 'y': 2, 'weight': 7}}, {'name': 'move_to', 'label': 'move_to(o3-6,scan_area)', 'params': {'x': 5, 'y': 5}}, {'name': 'place', 'label': 'place(o3-6,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 7}}], 'arrive_timestamp': 1797467894, 'priority': 1, 'segment': 's3'}}
+[INFO] [1797467924.793245535] [robot5.fragment_exec_node]: Starting execution of fragment fm6-7...
+[INFO] [1797467924.793649182] [robot5.fragment_exec_node]: Executing task pick(o3-6,shelf). Params: {'x': 2, 'y': 2, 'weight': 7}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467924.794000806] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467924.7936697
+[INFO] [1797467924.794293760] [robot5.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (2, 2) (0.848528137423857 seconds)...
+[INFO] [1797467925.643872476] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467925.644156956] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m6, Segment: s3, End: 1797467925.6439545
+[INFO] [1797467925.644363169] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467925.644195
+[INFO] [1797467925.644543385] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467925.895926513] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467925.896288989] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, End: 1797467925.8960152
+[INFO] [1797467925.896465019] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467925.8962998
+[INFO] [1797467925.896646900] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467926.248077857] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467926.248430392] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m6, Segment: s3, End: 1797467926.2481658
+[INFO] [1797467926.248791210] [robot5.fragment_exec_node]: Executing task move_to(o3-6,scan_area). Params: {'x': 5, 'y': 5}, Virtual state: {'position': {'x': 2, 'y': 2, 'z': 0.0}, 'docked': False}
+[INFO] [1797467926.249014336] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467926.2488053
+[INFO] [1797467926.249220455] [robot5.fragment_exec_node]: Simulating navigate skill from position (2, 2) to (5, 5) (0.4242640687119285 seconds)...
+[INFO] [1797467926.674901582] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467926.675206157] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m6, Segment: s3, End: 1797467926.674978
+[INFO] [1797467926.675523685] [robot5.fragment_exec_node]: Executing task place(o3-6,scan_area). Params: {'x': 5, 'y': 5, 'weight': 7}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467926.675732030] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467926.6755385
+[INFO] [1797467926.675932705] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467926.927032985] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467926.927710924] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, End: 1797467926.9271991
+[INFO] [1797467926.927901774] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467926.927723
+[INFO] [1797467926.928100760] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467927.279600540] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467927.280197824] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m6, Segment: s3, End: 1797467927.2797518
+[INFO] [1797467927.280530207] [robot5.fragment_exec_node]: Execution of fragment fm6-7 completed!
+[INFO] [1797467927.795287851] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm8-4', 'mission': 'm8', 'state': 'assigned', 'wait': [], 'tasks': [{'name': 'pick', 'label': 'pick(o2-8,shelf)', 'params': {'x': 1, 'y': 7, 'weight': 2}}, {'name': 'move_to', 'label': 'move_to(o2-8,scan_area)', 'params': {'x': 5, 'y': 5}}, {'name': 'place', 'label': 'place(o2-8,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 2}}], 'arrive_timestamp': 1797467897, 'priority': 1, 'segment': 's2'}}
+[INFO] [1797467927.795631611] [robot5.fragment_exec_node]: Starting execution of fragment fm8-4...
+[INFO] [1797467927.796143514] [robot5.fragment_exec_node]: Executing task pick(o2-8,shelf). Params: {'x': 1, 'y': 7, 'weight': 2}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467927.796547161] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467927.7961776
+[INFO] [1797467927.796885611] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (1, 7) (0.447213595499958 seconds)...
+[INFO] [1797467928.244782517] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467928.245054679] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, End: 1797467928.2448564
+[INFO] [1797467928.245254660] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467928.2450755
+[INFO] [1797467928.245447096] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467928.496908262] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467928.497246759] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, End: 1797467928.4970033
+[INFO] [1797467928.497474083] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467928.4972649
+[INFO] [1797467928.497692700] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467928.598111701] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467928.598418709] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m8, Segment: s2, End: 1797467928.5981767
+[INFO] [1797467928.598747056] [robot5.fragment_exec_node]: Executing task move_to(o2-8,scan_area). Params: {'x': 5, 'y': 5}, Virtual state: {'position': {'x': 1, 'y': 7, 'z': 0.0}, 'docked': False}
+[INFO] [1797467928.599008528] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467928.5987856
+[INFO] [1797467928.599262870] [robot5.fragment_exec_node]: Simulating navigate skill from position (1, 7) to (5, 5) (0.5656854249492381 seconds)...
+[INFO] [1797467929.165430135] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467929.165708484] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, End: 1797467929.16551
+[INFO] [1797467929.166029647] [robot5.fragment_exec_node]: Executing task place(o2-8,scan_area). Params: {'x': 5, 'y': 5, 'weight': 2}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467929.166231234] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467929.1660454
+[INFO] [1797467929.166483518] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467929.417849965] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467929.418130698] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, End: 1797467929.4179263
+[INFO] [1797467929.418307788] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467929.4181437
+[INFO] [1797467929.418483378] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467929.519829667] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467929.520087667] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m8, Segment: s2, End: 1797467929.5198877
+[INFO] [1797467929.520416160] [robot5.fragment_exec_node]: Execution of fragment fm8-4 completed!
+[INFO] [1797467929.794976379] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm6-9', 'mission': 'm6', 'state': 'assigned', 'wait': ['scan(o3-6)'], 'tasks': [{'name': 'pick', 'label': 'pick(o3-6,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 7}}, {'name': 'move_to', 'label': 'move_to(o3-6,pack_area)', 'params': {'x': 8, 'y': 8}}, {'name': 'place', 'label': 'place(o3-6,pack_area)', 'params': {'x': 8, 'y': 8, 'weight': 7}}], 'arrive_timestamp': 1797467894, 'priority': 1, 'segment': 's3'}}
+[INFO] [1797467929.795377452] [robot5.fragment_exec_node]: Starting execution of fragment fm6-9...
+[INFO] [1797467929.795782596] [robot5.fragment_exec_node]: Waiting for coordination messages before executing fragment fm6-9: ['scan(o3-6)']
+[INFO] [1797467931.797540612] [robot5.fragment_exec_node]: Executing task pick(o3-6,scan_area). Params: {'x': 5, 'y': 5, 'weight': 7}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467931.797899885] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467931.7976203
+[INFO] [1797467931.798193004] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467932.048918078] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467932.049397962] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, End: 1797467932.048999
+[INFO] [1797467932.049691992] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467932.0494351
+[INFO] [1797467932.049934907] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467932.401470794] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467932.401863169] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m6, Segment: s3, End: 1797467932.401596
+[INFO] [1797467932.402184510] [robot5.fragment_exec_node]: Executing task move_to(o3-6,pack_area). Params: {'x': 8, 'y': 8}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467932.402370281] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467932.4021988
+[INFO] [1797467932.402556316] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 8) (0.4242640687119285 seconds)...
+[INFO] [1797467932.827256371] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467932.827560725] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m6, Segment: s3, End: 1797467932.8273304
+[INFO] [1797467932.827885265] [robot5.fragment_exec_node]: Executing task place(o3-6,pack_area). Params: {'x': 8, 'y': 8, 'weight': 7}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467932.828134093] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467932.8279045
+[INFO] [1797467932.828374691] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467933.079825267] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467933.080220866] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m6, Segment: s3, End: 1797467933.0799294
+[INFO] [1797467933.080444881] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m6, Segment: s3, Start: 1797467933.0802395
+[INFO] [1797467933.080662887] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467933.431309373] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467933.431787785] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m6, Segment: s3, End: 1797467933.431404
+[INFO] [1797467933.432158352] [robot5.fragment_exec_node]: Execution of fragment fm6-9 completed!
+[INFO] [1797467933.792679121] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm8-6', 'mission': 'm8', 'state': 'assigned', 'wait': ['scan(o2-8)'], 'tasks': [{'name': 'pick', 'label': 'pick(o2-8,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 2}}, {'name': 'move_to', 'label': 'move_to(o2-8,pack_area)', 'params': {'x': 8, 'y': 8}}, {'name': 'place', 'label': 'place(o2-8,pack_area)', 'params': {'x': 8, 'y': 8, 'weight': 2}}], 'arrive_timestamp': 1797467897, 'priority': 1, 'segment': 's2'}}
+[INFO] [1797467933.793143114] [robot5.fragment_exec_node]: Starting execution of fragment fm8-6...
+[INFO] [1797467933.793694033] [robot5.fragment_exec_node]: Waiting for coordination messages before executing fragment fm8-6: ['scan(o2-8)']
+[INFO] [1797467935.795463657] [robot5.fragment_exec_node]: Executing task pick(o2-8,scan_area). Params: {'x': 5, 'y': 5, 'weight': 2}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467935.795777610] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467935.795553
+[INFO] [1797467935.796014862] [robot5.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (5, 5) (0.4242640687119285 seconds)...
+[INFO] [1797467936.221529463] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467936.221894358] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, End: 1797467936.2216094
+[INFO] [1797467936.222173291] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467936.2219095
+[INFO] [1797467936.222446145] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467936.473325922] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467936.473717206] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, End: 1797467936.4734023
+[INFO] [1797467936.474025511] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467936.473732
+[INFO] [1797467936.474264155] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467936.575706112] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467936.576224623] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m8, Segment: s2, End: 1797467936.57585
+[INFO] [1797467936.576582198] [robot5.fragment_exec_node]: Executing task move_to(o2-8,pack_area). Params: {'x': 8, 'y': 8}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467936.576788519] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467936.5765958
+[INFO] [1797467936.577031629] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 8) (0.4242640687119285 seconds)...
+[INFO] [1797467937.001831506] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467937.002176663] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m8, Segment: s2, End: 1797467937.001913
+[INFO] [1797467937.002549771] [robot5.fragment_exec_node]: Executing task place(o2-8,pack_area). Params: {'x': 8, 'y': 8, 'weight': 2}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467937.002771557] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467937.002565
+[INFO] [1797467937.002994372] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467937.253713187] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467937.254001136] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m8, Segment: s2, End: 1797467937.2537928
+[INFO] [1797467937.254204912] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m8, Segment: s2, Start: 1797467937.2540119
+[INFO] [1797467937.254403786] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467937.356273241] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467937.357058274] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m8, Segment: s2, End: 1797467937.3564188
+[INFO] [1797467937.357437065] [robot5.fragment_exec_node]: Execution of fragment fm8-6 completed!
+[INFO] [1797467937.804943481] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm9-13', 'mission': 'm9', 'state': 'assigned', 'wait': [], 'tasks': [{'name': 'pick', 'label': 'pick(o5-9,shelf)', 'params': {'x': 3, 'y': 2, 'weight': 6}}, {'name': 'move_to', 'label': 'move_to(o5-9,scan_area)', 'params': {'x': 5, 'y': 5}}, {'name': 'place', 'label': 'place(o5-9,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 6}}], 'arrive_timestamp': 1797467899, 'priority': 1, 'segment': 's5'}}
+[INFO] [1797467937.805310454] [robot5.fragment_exec_node]: Starting execution of fragment fm9-13...
+[INFO] [1797467937.805656805] [robot5.fragment_exec_node]: Executing task pick(o5-9,shelf). Params: {'x': 3, 'y': 2, 'weight': 6}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467937.805869914] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m9, Segment: s5, Start: 1797467937.8056743
+[INFO] [1797467937.806088680] [robot5.fragment_exec_node]: Simulating navigate skill from position (8, 8) to (3, 2) (0.7810249675906654 seconds)...
+[INFO] [1797467938.588637810] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467938.588984063] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: move_to, Robot: robot5, Mission: m9, Segment: s5, End: 1797467938.588769
+[INFO] [1797467938.589182372] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m9, Segment: s5, Start: 1797467938.5889988
+[INFO] [1797467938.589372850] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467938.841253404] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467938.842215255] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m9, Segment: s5, End: 1797467938.841417
+[INFO] [1797467938.842442240] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m9, Segment: s5, Start: 1797467938.8422563
+[INFO] [1797467938.842636979] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467939.144017391] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467939.144767304] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m9, Segment: s5, End: 1797467939.1441443
+[INFO] [1797467939.145132869] [robot5.fragment_exec_node]: Executing task move_to(o5-9,scan_area). Params: {'x': 5, 'y': 5}, Virtual state: {'position': {'x': 3, 'y': 2, 'z': 0.0}, 'docked': False}
+[INFO] [1797467939.145328794] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m9, Segment: s5, Start: 1797467939.1451507
+[INFO] [1797467939.145523836] [robot5.fragment_exec_node]: Simulating navigate skill from position (3, 2) to (5, 5) (0.28284271247461906 seconds)...
+[INFO] [1797467939.429817395] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467939.430113375] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m9, Segment: s5, End: 1797467939.4299011
+[INFO] [1797467939.430416470] [robot5.fragment_exec_node]: Executing task place(o5-9,scan_area). Params: {'x': 5, 'y': 5, 'weight': 6}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467939.430601695] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m9, Segment: s5, Start: 1797467939.430431
+[INFO] [1797467939.430779319] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467939.681554454] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467939.681914735] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m9, Segment: s5, End: 1797467939.6816459
+[INFO] [1797467939.682113730] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m9, Segment: s5, Start: 1797467939.6819265
+[INFO] [1797467939.682304840] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467939.983992826] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467939.984543762] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m9, Segment: s5, End: 1797467939.9841092
+[INFO] [1797467939.985136563] [robot5.fragment_exec_node]: Execution of fragment fm9-13 completed!
+[INFO] [1797467942.796880729] [robot5.fragment_exec_node]: Received fragment assignment: {'robot': 'robot5', 'fragment': {'id': 'fm10-9', 'mission': 'm10', 'state': 'assigned', 'wait': ['scan(o3-10)'], 'tasks': [{'name': 'pick', 'label': 'pick(o3-10,scan_area)', 'params': {'x': 5, 'y': 5, 'weight': 5}}, {'name': 'move_to', 'label': 'move_to(o3-10,pack_area)', 'params': {'x': 8, 'y': 8}}, {'name': 'place', 'label': 'place(o3-10,pack_area)', 'params': {'x': 8, 'y': 8, 'weight': 5}}], 'arrive_timestamp': 1797467901, 'priority': 1, 'segment': 's3'}}
+[INFO] [1797467942.797227129] [robot5.fragment_exec_node]: Starting execution of fragment fm10-9...
+[INFO] [1797467942.797612402] [robot5.fragment_exec_node]: Waiting for coordination messages before executing fragment fm10-9: ['scan(o3-10)']
+[INFO] [1797467944.800146550] [robot5.fragment_exec_node]: Executing task pick(o3-10,scan_area). Params: {'x': 5, 'y': 5, 'weight': 5}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467944.800458539] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m10, Segment: s3, Start: 1797467944.8002362
+[INFO] [1797467944.800674809] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467945.051864440] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467945.052212880] [robot5.fragment_exec_node]: EventType: Control (Task: pick), Activity: localize, Robot: robot5, Mission: m10, Segment: s3, End: 1797467945.0519352
+[INFO] [1797467945.052428249] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m10, Segment: s3, Start: 1797467945.0522265
+[INFO] [1797467945.052640460] [robot5.fragment_exec_node]: Simulating pick skill...
+[INFO] [1797467945.303726363] [robot5.fragment_exec_node]: Pick completed!
+[INFO] [1797467945.304262654] [robot5.fragment_exec_node]: EventType: Task, Activity: pick, Robot: robot5, Mission: m10, Segment: s3, End: 1797467945.3038151
+[INFO] [1797467945.304851625] [robot5.fragment_exec_node]: Executing task move_to(o3-10,pack_area). Params: {'x': 8, 'y': 8}, Virtual state: {'position': {'x': 5, 'y': 5, 'z': 0.0}, 'docked': False}
+[INFO] [1797467945.305057925] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m10, Segment: s3, Start: 1797467945.3048723
+[INFO] [1797467945.305260556] [robot5.fragment_exec_node]: Simulating navigate skill from position (5, 5) to (8, 8) (0.4242640687119285 seconds)...
+[INFO] [1797467945.731244092] [robot5.fragment_exec_node]: Navigation completed!
+[INFO] [1797467945.732130002] [robot5.fragment_exec_node]: EventType: Task, Activity: move_to, Robot: robot5, Mission: m10, Segment: s3, End: 1797467945.7313929
+[INFO] [1797467945.732422028] [robot5.fragment_exec_node]: Executing task place(o3-10,pack_area). Params: {'x': 8, 'y': 8, 'weight': 5}, Virtual state: {'position': {'x': 8, 'y': 8, 'z': 0.0}, 'docked': False}
+[INFO] [1797467945.732599893] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m10, Segment: s3, Start: 1797467945.7324355
+[INFO] [1797467945.732777755] [robot5.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467945.983900964] [robot5.fragment_exec_node]: Localize completed!
+[INFO] [1797467945.984490947] [robot5.fragment_exec_node]: EventType: Control (Task: place), Activity: localize, Robot: robot5, Mission: m10, Segment: s3, End: 1797467945.9840024
+[INFO] [1797467945.984945725] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m10, Segment: s3, Start: 1797467945.9845154
+[INFO] [1797467945.985209160] [robot5.fragment_exec_node]: Simulating place skill...
+[INFO] [1797467946.236698830] [robot5.fragment_exec_node]: Place completed!
+[INFO] [1797467946.237022622] [robot5.fragment_exec_node]: EventType: Task, Activity: place, Robot: robot5, Mission: m10, Segment: s3, End: 1797467946.2368176
+[INFO] [1797467946.237358827] [robot5.fragment_exec_node]: Execution of fragment fm10-9 completed!
+Traceback (most recent call last):
+  File "/root/ros2_ws/install/multi3_executor/lib/multi3_executor/executor", line 33, in <module>
+    sys.exit(load_entry_point('multi3-executor==0.0.0', 'console_scripts', 'executor')())
+  File "/root/ros2_ws/install/multi3_executor/lib/python3.10/site-packages/multi3_executor/nodes/executor.py", line 326, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

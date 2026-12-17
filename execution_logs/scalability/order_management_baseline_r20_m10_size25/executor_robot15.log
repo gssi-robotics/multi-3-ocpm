@@ -1,0 +1,28 @@
+[INFO] [1797467641.037176353] [robot15.fragment_exec_node]: Setting up skill: PackSkill
+[INFO] [1797467641.037573970] [robot15.fragment_exec_node]: Setting up skill: LocalizeSkill
+[INFO] [1797467641.041597300] [robot15.fragment_exec_node]: Waiting for a subscriber on /coordination/new_robot
+[INFO] [1797467641.244126286] [robot15.fragment_exec_node]: Published robot registration: {'name': 'robot15', 'operational_state': 'idle', 'capabilities': ['pack', 'localize'], 'state': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}}
+[INFO] [1797467727.146924282] [robot15.fragment_exec_node]: Received fragment assignment: {'robot': 'robot15', 'fragment': {'id': 'fm103-76', 'mission': 'm103', 'state': 'assigned', 'wait': ['place(o1-103,pack_area)', 'place(o2-103,pack_area)', 'place(o3-103,pack_area)', 'place(o4-103,pack_area)', 'place(o5-103,pack_area)', 'place(o6-103,pack_area)', 'place(o7-103,pack_area)', 'place(o8-103,pack_area)', 'place(o9-103,pack_area)', 'place(o10-103,pack_area)', 'place(o11-103,pack_area)', 'place(o12-103,pack_area)', 'place(o13-103,pack_area)', 'place(o14-103,pack_area)', 'place(o15-103,pack_area)', 'place(o16-103,pack_area)', 'place(o17-103,pack_area)', 'place(o18-103,pack_area)', 'place(o19-103,pack_area)', 'place(o20-103,pack_area)', 'place(o21-103,pack_area)', 'place(o22-103,pack_area)', 'place(o23-103,pack_area)', 'place(o24-103,pack_area)', 'place(o25-103,pack_area)'], 'tasks': [{'name': 'pack', 'label': 'pack(o1-103,o2-103,o3-103,o4-103,o5-103,o6-103,o7-103,o8-103,o9-103,o10-103,o11-103,o12-103,o13-103,o14-103,o15-103,o16-103,o17-103,o18-103,o19-103,o20-103,o21-103,o22-103,o23-103,o24-103,o25-103)', 'params': {'items': 25}}], 'arrive_timestamp': 1797467651, 'priority': 1, 'segment': ''}}
+[INFO] [1797467727.147939784] [robot15.fragment_exec_node]: Starting execution of fragment fm103-76...
+[INFO] [1797467727.151260251] [robot15.fragment_exec_node]: Executing task pack(o1-103,o2-103,o3-103,o4-103,o5-103,o6-103,o7-103,o8-103,o9-103,o10-103,o11-103,o12-103,o13-103,o14-103,o15-103,o16-103,o17-103,o18-103,o19-103,o20-103,o21-103,o22-103,o23-103,o24-103,o25-103). Params: {'items': 25}, Virtual state: {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'docked': True}
+[INFO] [1797467727.151698296] [robot15.fragment_exec_node]: EventType: Control (Task: pack), Activity: localize, Robot: robot15, Mission: m103, Segment: , Start: 1797467727.151343
+[INFO] [1797467727.152049155] [robot15.fragment_exec_node]: Simulating localize skill...
+[INFO] [1797467727.403180900] [robot15.fragment_exec_node]: Localize completed!
+[INFO] [1797467727.404076030] [robot15.fragment_exec_node]: EventType: Control (Task: pack), Activity: localize, Robot: robot15, Mission: m103, Segment: , End: 1797467727.403488
+[INFO] [1797467727.404406088] [robot15.fragment_exec_node]: EventType: Task, Activity: pack, Robot: robot15, Mission: m103, Segment: , Start: 1797467727.4041064
+[INFO] [1797467727.404704146] [robot15.fragment_exec_node]: Simulating pack skill...
+[INFO] [1797467732.656120164] [robot15.fragment_exec_node]: Packing completed!
+[INFO] [1797467732.656900644] [robot15.fragment_exec_node]: EventType: Task, Activity: pack, Robot: robot15, Mission: m103, Segment: , End: 1797467732.6562712
+[INFO] [1797467732.657268398] [robot15.fragment_exec_node]: Execution of fragment fm103-76 completed!
+Traceback (most recent call last):
+  File "/root/ros2_ws/install/multi3_executor/lib/multi3_executor/executor", line 33, in <module>
+    sys.exit(load_entry_point('multi3-executor==0.0.0', 'console_scripts', 'executor')())
+  File "/root/ros2_ws/install/multi3_executor/lib/python3.10/site-packages/multi3_executor/nodes/executor.py", line 326, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
